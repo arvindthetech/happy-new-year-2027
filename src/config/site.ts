@@ -1,35 +1,56 @@
 import type { SiteConfig } from '../types/app'
 
-const envUrl = import.meta.env.VITE_SITE_URL?.trim()
+type PublicEnvMap = Record<string, string | undefined>
+
+declare global {
+  interface Window {
+    __WISHGLOW_ENV__?: PublicEnvMap
+  }
+}
+
+function getEnv(key: string): string | undefined {
+  if (typeof window !== 'undefined') {
+    const runtimeVal = window.__WISHGLOW_ENV__?.[key]
+    if (typeof runtimeVal === 'string' && runtimeVal.trim() !== '') {
+      return runtimeVal.trim()
+    }
+  }
+  const buildVal = (import.meta.env as PublicEnvMap)[key]
+  if (typeof buildVal === 'string' && buildVal.trim() !== '') {
+    return buildVal.trim()
+  }
+  return undefined
+}
 
 function isValidHttpsUrl(value: string | undefined): string {
   if (!value) return ''
-  const trimmed = value.trim()
   try {
-    const parsed = new URL(trimmed)
+    const parsed = new URL(value.trim())
     return parsed.protocol === 'https:' ? parsed.toString() : ''
   } catch {
     return ''
   }
 }
 
+const envUrl = getEnv('VITE_SITE_URL')
+
 export const SITE_CONFIG: SiteConfig = {
-  brandName: import.meta.env.VITE_SITE_NAME?.trim() || 'WishGlow',
+  brandName: getEnv('VITE_SITE_NAME') || 'WishGlow',
   year: 2027,
   siteUrl: envUrl && envUrl.startsWith('http')
     ? envUrl.replace(/\/+$/, '')
-    : (typeof window !== 'undefined' ? window.location.origin : 'https://happy-new-year-2027.pages.dev'),
-  contactEmail: import.meta.env.VITE_CONTACT_EMAIL?.trim() || 'hello@wishglow.in',
-  gaMeasurementId: import.meta.env.VITE_GA_MEASUREMENT_ID?.trim() || '',
+    : (typeof window !== 'undefined' ? window.location.origin : 'https://happy-new-year-2027.phy-arv.workers.dev'),
+  contactEmail: getEnv('VITE_CONTACT_EMAIL') || 'hello@wishglow.in',
+  gaMeasurementId: getEnv('VITE_GA_MEASUREMENT_ID') || '',
   maxNameLength: 30,
   ads: {
-    enabled: import.meta.env.VITE_ENABLE_ADS === 'true',
-    previewMode: import.meta.env.VITE_AD_PREVIEW_MODE === 'true',
-    bannerKey: (import.meta.env.VITE_ADSTERRA_BANNER_KEY?.trim() || '').replace(/[^a-zA-Z0-9_-]/g, ''),
-    bannerScriptUrl: isValidHttpsUrl(import.meta.env.VITE_ADSTERRA_BANNER_SCRIPT_URL),
-    bannerWidth: Number(import.meta.env.VITE_ADSTERRA_BANNER_WIDTH) || 320,
-    bannerHeight: Number(import.meta.env.VITE_ADSTERRA_BANNER_HEIGHT) || 50,
-    nativeContainerId: (import.meta.env.VITE_ADSTERRA_NATIVE_CONTAINER_ID?.trim() || '').replace(/[^a-zA-Z0-9_-]/g, ''),
-    nativeScriptUrl: isValidHttpsUrl(import.meta.env.VITE_ADSTERRA_NATIVE_SCRIPT_URL),
+    enabled: getEnv('VITE_ENABLE_ADS') === 'true',
+    previewMode: getEnv('VITE_AD_PREVIEW_MODE') === 'true',
+    bannerKey: (getEnv('VITE_ADSTERRA_BANNER_KEY') || '').replace(/[^a-zA-Z0-9_-]/g, ''),
+    bannerScriptUrl: isValidHttpsUrl(getEnv('VITE_ADSTERRA_BANNER_SCRIPT_URL')),
+    bannerWidth: Number(getEnv('VITE_ADSTERRA_BANNER_WIDTH')) || 320,
+    bannerHeight: Number(getEnv('VITE_ADSTERRA_BANNER_HEIGHT')) || 50,
+    nativeContainerId: (getEnv('VITE_ADSTERRA_NATIVE_CONTAINER_ID') || '').replace(/[^a-zA-Z0-9_-]/g, ''),
+    nativeScriptUrl: isValidHttpsUrl(getEnv('VITE_ADSTERRA_NATIVE_SCRIPT_URL')),
   },
 }

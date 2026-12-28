@@ -1,8 +1,12 @@
 /**
  * Cloudflare Worker entry for WishGlow — Happy New Year 2027.
- * Runs ONLY on HTML greeting routes (/, /open, /create, /share) via run_worker_first
+ * Runs ONLY on HTML routes (/, /open, /create, /share, /about, /contact) via run_worker_first
  * so static assets stay 100% CDN-direct with zero Worker invocations.
- * Dynamically injects personalized Open Graph & Twitter tags for WhatsApp previews.
+ *
+ * Responsibilities:
+ * 1. Dynamically inject personalized Open Graph & Twitter tags for WhatsApp previews.
+ * 2. Inject allow-listed public runtime env vars (window.__WISHGLOW_ENV__) so Cloudflare
+ *    Worker "Variables and Secrets" work instantly with zero rebuild needed.
  */
 
 interface Fetcher {
@@ -11,7 +15,34 @@ interface Fetcher {
 
 interface Env {
   ASSETS: Fetcher
+  VITE_SITE_URL?: string
+  VITE_SITE_NAME?: string
+  VITE_CONTACT_EMAIL?: string
+  VITE_GA_MEASUREMENT_ID?: string
+  VITE_ENABLE_ADS?: string
+  VITE_AD_PREVIEW_MODE?: string
+  VITE_ADSTERRA_BANNER_KEY?: string
+  VITE_ADSTERRA_BANNER_SCRIPT_URL?: string
+  VITE_ADSTERRA_BANNER_WIDTH?: string
+  VITE_ADSTERRA_BANNER_HEIGHT?: string
+  VITE_ADSTERRA_NATIVE_CONTAINER_ID?: string
+  VITE_ADSTERRA_NATIVE_SCRIPT_URL?: string
 }
+
+const PUBLIC_ENV_KEYS = [
+  'VITE_SITE_URL',
+  'VITE_SITE_NAME',
+  'VITE_CONTACT_EMAIL',
+  'VITE_GA_MEASUREMENT_ID',
+  'VITE_ENABLE_ADS',
+  'VITE_AD_PREVIEW_MODE',
+  'VITE_ADSTERRA_BANNER_KEY',
+  'VITE_ADSTERRA_BANNER_SCRIPT_URL',
+  'VITE_ADSTERRA_BANNER_WIDTH',
+  'VITE_ADSTERRA_BANNER_HEIGHT',
+  'VITE_ADSTERRA_NATIVE_CONTAINER_ID',
+  'VITE_ADSTERRA_NATIVE_SCRIPT_URL',
+] as const
 
 function escapeHtml(value: string): string {
   return value
@@ -20,6 +51,15 @@ function escapeHtml(value: string): string {
     .replace(/>/g, '&gt;')
     .replace(/"/g, '&quot;')
     .replace(/'/g, '&#39;')
+}
+
+function safeJsonForInlineScript(data: Record<string, string>): string {
+  return JSON.stringify(data)
+    .replace(/</g, '\\u003c')
+    .replace(/>/g, '\\u003e')
+    .replace(/&/g, '\\u0026')
+    .replace(/\u2028/g, '\\u2028')
+    .replace(/\u2029/g, '\\u2029')
 }
 
 function stripControlChars(input: string): string {
@@ -42,6 +82,17 @@ function cleanName(raw: string | null): string {
     .trim()
   if (/(https?:\/\/|www\.)/i.test(stripped)) return ''
   return Array.from(stripped).slice(0, 30).join('').trim()
+}
+
+function collectPublicEnv(env: Env): Record<string, string> {
+  const result: Record<string, string> = {}
+  for (const key of PUBLIC_ENV_KEYS) {
+    const value = env[key]
+    if (typeof value === 'string' && value.trim() !== '') {
+      result[key] = value.trim()
+    }
+  }
+  return result
 }
 
 export default {
@@ -69,6 +120,9 @@ export default {
     const safeDesc = escapeHtml(description)
     const safeUrl = escapeHtml(url.toString())
     const safeImage = escapeHtml(ogImage)
+
+    const publicEnv = collectPublicEnv(env)
+    const runtimeScript = `<script>window.__WISHGLOW_ENV__=${safeJsonForInlineScript(publicEnv)};</script>`
 
     let html = await response.text()
     html = html
@@ -105,10 +159,11 @@ export default {
         /<meta\s+name="twitter:image"\s+content="[^"]*"\s*\/?>/i,
         `<meta name="twitter:image" content="${safeImage}" />`,
       )
+      .replace(/<\/head>/i, `    ${runtimeScript}\n  </head>`)
 
     const headers = new Headers(response.headers)
     headers.set('content-type', 'text/html; charset=UTF-8')
-    headers.set('cache-control', 'public, max-age=300')
+    headers.set('cache-control', 'public, max-age=60')
     headers.set('x-content-type-options', 'nosniff')
     headers.set('x-frame-options', 'DENY')
     headers.set('referrer-policy', 'strict-origin-when-cross-origin')
