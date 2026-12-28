@@ -19,7 +19,7 @@ export function AboutPage() {
       <h2 className="pt-2 text-base font-semibold text-[#FFF3C9]">How It Works</h2>
       <p>
         Your name travels safely inside the share link URL (for example,{' '}
-        <code className="rounded bg-white/10 px-1.5 py-0.5 text-xs text-[#F5C76B]">
+        <code className="whitespace-nowrap rounded bg-white/10 px-1.5 py-0.5 text-xs text-[#F5C76B]">
           ?from=YourName
         </code>
         ). We do not require a database or store personal profiles.
