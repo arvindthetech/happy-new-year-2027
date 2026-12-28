@@ -99,16 +99,6 @@ export function EnvelopeCard({
           <line x1="356" y1="0" x2="178" y2="118" stroke="#D9B878" strokeWidth="0.6" opacity="0.45" />
         </svg>
 
-        {/* Quiet postage stamp / year corner mark when closed */}
-        {!isOpen && (
-          <div
-            className="pointer-events-none absolute right-3.5 top-3.5 z-[5] rounded-[2px] border border-dashed border-[#D9B878]/45 px-2 py-1 text-[9px] font-medium tracking-[0.18em] text-[#D9B878]/75"
-            aria-hidden="true"
-          >
-            2027
-          </div>
-        )}
-
         {/* Quiet address line on bottom of envelope */}
         {addressLine && !isOpen && (
           <p className="pointer-events-none absolute inset-x-4 bottom-4 z-[5] text-center font-handwritten text-xl text-[#F5EFE2]/82 truncate">
@@ -125,13 +115,21 @@ export function EnvelopeCard({
         transition={{ duration: 0.72, ease: [0.32, 0.72, 0, 1] }}
       >
         <div
-          className="linen-weave w-full h-full rounded-t-lg shadow-[0_6px_18px_rgba(0,0,0,0.45)]"
+          className="linen-weave relative w-full h-full rounded-t-lg shadow-[0_6px_18px_rgba(0,0,0,0.45)]"
           style={{
             background: 'linear-gradient(180deg, #222e42 0%, #172030 100%)',
             clipPath: 'polygon(0 0, 100% 0, 50% 96%)',
             borderTop: '1px solid rgba(217, 184, 120, 0.42)',
           }}
         />
+        {!isOpen && (
+          <div
+            className="pointer-events-none absolute right-3.5 top-3 rounded-[2px] border border-dashed border-[#D9B878]/50 px-2 py-0.5 text-[9px] font-medium tracking-[0.18em] text-[#D9B878]/80"
+            aria-hidden="true"
+          >
+            2027
+          </div>
+        )}
       </motion.div>
 
       {/* Embossed Crimson Wax Seal */}

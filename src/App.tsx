@@ -1,5 +1,5 @@
 import { lazy, Suspense, useEffect, useState } from 'react'
-import { BrowserRouter, Route, Routes } from 'react-router-dom'
+import { BrowserRouter, Route, Routes, useLocation } from 'react-router-dom'
 import { ErrorBoundary } from './components/ErrorBoundary'
 import { NightSkyCanvas } from './components/NightSkyCanvas'
 import { LanguageProvider } from './hooks/useLanguage'
@@ -16,9 +16,17 @@ const TermsPage = lazy(() => import('./pages/TermsPage').then((m) => ({ default:
 const ContactPage = lazy(() => import('./pages/ContactPage').then((m) => ({ default: m.ContactPage })))
 const NotFoundPage = lazy(() => import('./pages/NotFoundPage').then((m) => ({ default: m.NotFoundPage })))
 
+function ScrollToTop() {
+  const { pathname } = useLocation()
+  useEffect(() => {
+    window.scrollTo({ top: 0, behavior: 'auto' })
+  }, [pathname])
+  return null
+}
+
 function PageFallback() {
   return (
-    <div className="relative z-10 flex min-h-dvh items-center justify-center text-sm text-[#FFF3C9]/80">
+    <div className="relative z-10 flex min-h-dvh items-center justify-center text-sm text-[#D9B878]/85">
       Loading…
     </div>
   )
@@ -35,6 +43,7 @@ export function App() {
     <ErrorBoundary>
       <LanguageProvider>
         <BrowserRouter>
+          <ScrollToTop />
           <NightSkyCanvas fireworksBoost={celebrationActive} />
           <Suspense fallback={<PageFallback />}>
             <Routes>
