@@ -7,7 +7,7 @@ export function ContactPage() {
   useDocumentMeta('Contact', `Contact ${SITE_CONFIG.brandName}.`)
 
   return (
-    <InfoPageShell title="Contact Us">
+    <InfoPageShell title="Contact Us" showBottomAd adPlacement="contact_bottom">
       <p>
         Have feedback, spotted a display issue on your phone, or want to collaborate on future
         festive greetings? We&apos;d love to hear from you.

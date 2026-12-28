@@ -7,6 +7,7 @@ import { EnvelopeCard } from '../components/EnvelopeCard'
 import { GreetingCard } from '../components/GreetingCard'
 import { NativeAdSlot } from '../components/NativeAdSlot'
 import { SiteFooter } from '../components/SiteFooter'
+import { StickyBannerAd } from '../components/StickyBannerAd'
 import { TopBar } from '../components/TopBar'
 import { useDocumentMeta } from '../hooks/useDocumentMeta'
 import { useLanguage } from '../hooks/useLanguage'
@@ -129,7 +130,7 @@ export function OpenPage({ onCelebrationChange }: { onCelebrationChange: (active
   }, [stage, goToContinue])
 
   return (
-    <div className="relative z-10 flex min-h-dvh flex-col">
+    <div className="relative z-10 flex min-h-dvh flex-col pb-24">
       <TopBar />
 
       <main className="mx-auto flex w-full max-w-2xl flex-1 flex-col items-center justify-center px-4 py-6 sm:py-8">
@@ -263,6 +264,7 @@ export function OpenPage({ onCelebrationChange }: { onCelebrationChange: (active
       </main>
 
       <SiteFooter compact />
+      <StickyBannerAd placement="open_bottom" />
     </div>
   )
 }

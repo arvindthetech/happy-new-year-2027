@@ -2,10 +2,24 @@ import { ArrowLeft } from 'lucide-react'
 import type { ReactNode } from 'react'
 import { Link } from 'react-router-dom'
 import { SiteFooter } from '../components/SiteFooter'
+import { StickyBannerAd } from '../components/StickyBannerAd'
 import { TopBar } from '../components/TopBar'
 import { useLanguage } from '../hooks/useLanguage'
 
-export function InfoPageShell({ title, children }: { title: string; children: ReactNode }) {
+interface InfoPageShellProps {
+  title: string
+  children: ReactNode
+  /** Inline non-sticky ad slot (enabled on /about & /contact only; off on legal/404) */
+  showBottomAd?: boolean
+  adPlacement?: string
+}
+
+export function InfoPageShell({
+  title,
+  children,
+  showBottomAd = false,
+  adPlacement = 'info_bottom',
+}: InfoPageShellProps) {
   const { t } = useLanguage()
 
   return (
@@ -29,6 +43,8 @@ export function InfoPageShell({ title, children }: { title: string; children: Re
             {children}
           </div>
         </article>
+
+        {showBottomAd && <StickyBannerAd placement={adPlacement} variant="inline" />}
       </main>
 
       <SiteFooter />

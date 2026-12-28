@@ -1,6 +1,17 @@
-import type { GiftIdea, SiteConfig } from '../types/app'
+import type { SiteConfig } from '../types/app'
 
 const envUrl = import.meta.env.VITE_SITE_URL?.trim()
+
+function isValidHttpsUrl(value: string | undefined): string {
+  if (!value) return ''
+  const trimmed = value.trim()
+  try {
+    const parsed = new URL(trimmed)
+    return parsed.protocol === 'https:' ? parsed.toString() : ''
+  } catch {
+    return ''
+  }
+}
 
 export const SITE_CONFIG: SiteConfig = {
   brandName: import.meta.env.VITE_SITE_NAME?.trim() || 'WishGlow',
@@ -13,49 +24,12 @@ export const SITE_CONFIG: SiteConfig = {
   maxNameLength: 30,
   ads: {
     enabled: import.meta.env.VITE_ENABLE_ADS === 'true',
-    clientId: import.meta.env.VITE_AD_CLIENT_ID?.trim() || '',
-    nativeSlotId: import.meta.env.VITE_NATIVE_AD_SLOT_ID?.trim() || '',
-    bannerSlotId: import.meta.env.VITE_BANNER_AD_SLOT_ID?.trim() || '',
-    enableAffiliateFallback: import.meta.env.VITE_ENABLE_AFFILIATE_FALLBACK !== 'false',
+    previewMode: import.meta.env.VITE_AD_PREVIEW_MODE === 'true',
+    bannerKey: (import.meta.env.VITE_ADSTERRA_BANNER_KEY?.trim() || '').replace(/[^a-zA-Z0-9_-]/g, ''),
+    bannerScriptUrl: isValidHttpsUrl(import.meta.env.VITE_ADSTERRA_BANNER_SCRIPT_URL),
+    bannerWidth: Number(import.meta.env.VITE_ADSTERRA_BANNER_WIDTH) || 320,
+    bannerHeight: Number(import.meta.env.VITE_ADSTERRA_BANNER_HEIGHT) || 50,
+    nativeContainerId: (import.meta.env.VITE_ADSTERRA_NATIVE_CONTAINER_ID?.trim() || '').replace(/[^a-zA-Z0-9_-]/g, ''),
+    nativeScriptUrl: isValidHttpsUrl(import.meta.env.VITE_ADSTERRA_NATIVE_SCRIPT_URL),
   },
 }
-
-/**
- * Curated, family-friendly New Year gift ideas shown only in the post-celebration
- * native slot when third-party ads are not yet enabled. Replace hrefs with your
- * approved affiliate links once enrolled.
- */
-export const FEATURED_GIFT_IDEAS: GiftIdea[] = [
-  {
-    id: 'gift-sweets',
-    title: {
-      en: 'New Year Sweet & Dry Fruit Hampers',
-      hi: 'नए साल के मिठाई और ड्राई फ्रूट हैंपर',
-    },
-    subtitle: {
-      en: 'Warm festive gift boxes delivered to family & friends across India.',
-      hi: 'परिवार और दोस्तों के लिए खास फेस्टिव गिफ्ट बॉक्स।',
-    },
-    tag: {
-      en: 'Popular Gift',
-      hi: 'लोकप्रिय उपहार',
-    },
-    href: 'https://www.amazon.in/s?k=new+year+dry+fruit+gift+box',
-  },
-  {
-    id: 'gift-journal',
-    title: {
-      en: '2027 Gratitude Planner & Diary',
-      hi: '2027 प्लानर और डायरी',
-    },
-    subtitle: {
-      en: 'Start the year peacefully with a classic hardcover keepsake journal.',
-      hi: 'नई शुरुआत के लिए एक खूबसूरत 2027 डायरी।',
-    },
-    tag: {
-      en: 'Top Pick',
-      hi: 'खास पसंद',
-    },
-    href: 'https://www.amazon.in/s?k=2027+hardcover+planner+diary',
-  },
-]

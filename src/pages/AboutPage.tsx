@@ -6,7 +6,7 @@ export function AboutPage() {
   useDocumentMeta('About', `About ${SITE_CONFIG.brandName} — Happy New Year 2027 greetings.`)
 
   return (
-    <InfoPageShell title={`About ${SITE_CONFIG.brandName}`}>
+    <InfoPageShell title={`About ${SITE_CONFIG.brandName}`} showBottomAd adPlacement="about_bottom">
       <p>
         {SITE_CONFIG.brandName} was built with one simple goal: to make sending a warm, magical
         Happy New Year 2027 greeting on WhatsApp effortless for everyone — kids, parents,

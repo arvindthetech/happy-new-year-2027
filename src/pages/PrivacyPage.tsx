@@ -28,9 +28,8 @@ export function PrivacyPage() {
       <p>
         To keep {SITE_CONFIG.brandName} free and fast, we may use privacy-friendly aggregated
         analytics (such as Cloudflare Web Analytics or Google Analytics with IP anonymization) and
-        family-friendly display ads or clearly labeled affiliate links displayed after the greeting
-        celebration finishes. Third-party ad partners may use cookies according to their own
-        privacy policies.
+        sandboxed, family-friendly display or native advertisements. Third-party ad partners may
+        use cookies according to their own privacy policies.
       </p>
       <h2 className="pt-2 text-base font-semibold text-[#FFF3C9]">4. Contact</h2>
       <p>

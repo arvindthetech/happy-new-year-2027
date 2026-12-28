@@ -4,6 +4,7 @@ import { Check, Copy, ExternalLink, MessageCircle, PencilLine, Share2, Sparkles 
 import { useEffect, useState } from 'react'
 import { Link, Navigate, useSearchParams } from 'react-router-dom'
 import { SiteFooter } from '../components/SiteFooter'
+import { StickyBannerAd } from '../components/StickyBannerAd'
 import { TopBar } from '../components/TopBar'
 import { useDocumentMeta } from '../hooks/useDocumentMeta'
 import { useLanguage } from '../hooks/useLanguage'
@@ -76,7 +77,7 @@ export function SharePage() {
   }
 
   return (
-    <div className="relative z-10 flex min-h-dvh flex-col">
+    <div className="relative z-10 flex min-h-dvh flex-col pb-24">
       <TopBar />
 
       <main className="mx-auto flex w-full max-w-lg flex-1 flex-col items-center justify-center px-5 py-6">
@@ -200,6 +201,7 @@ export function SharePage() {
       </main>
 
       <SiteFooter compact />
+      <StickyBannerAd placement="share_bottom" />
     </div>
   )
 }

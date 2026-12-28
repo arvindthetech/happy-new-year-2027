@@ -48,7 +48,7 @@ export function CreatePage() {
   }
 
   return (
-    <div className="relative z-10 flex min-h-dvh flex-col pb-20">
+    <div className="relative z-10 flex min-h-dvh flex-col pb-24">
       <TopBar />
 
       <main className="mx-auto flex w-full max-w-lg flex-1 flex-col items-center justify-center px-5 py-6">
@@ -118,7 +118,7 @@ export function CreatePage() {
       </main>
 
       <SiteFooter compact />
-      <StickyBannerAd />
+      <StickyBannerAd placement="create_bottom" hideOnKeyboard />
     </div>
   )
 }
