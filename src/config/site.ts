@@ -35,7 +35,7 @@ function isValidHttpsUrl(value: string | undefined): string {
 const envUrl = getEnv('VITE_SITE_URL')
 
 export const SITE_CONFIG: SiteConfig = {
-  brandName: getEnv('VITE_SITE_NAME') || 'WishGlow',
+  brandName: getEnv('VITE_SITE_NAME') || 'New Year 2027',
   year: 2027,
   siteUrl: envUrl && envUrl.startsWith('http')
     ? envUrl.replace(/\/+$/, '')

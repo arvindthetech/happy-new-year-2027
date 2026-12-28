@@ -1,34 +1,40 @@
 @import "tailwindcss";
 
 @theme {
-  --color-midnight: #050816;
-  --color-midnight-soft: #0b1128;
-  --color-royal-blue: #1e3a8a;
-  --color-aurora-purple: #5b21b6;
-  --color-gold-light: #fff3c9;
-  --color-gold: #f5c76b;
-  --color-gold-deep: #c98f2d;
+  --color-ink-bg: #0c1119;
+  --color-linen: #141b26;
+  --color-linen-deep: #101620;
+  --color-ivory: #f5efe2;
+  --color-ivory-muted: #c9c1b2;
+  --color-brass: #d9b878;
+  --color-brass-deep: #a9823f;
+  --color-wax: #8d292f;
+  --color-wax-dark: #5f181c;
   --color-whatsapp: #25d366;
-  --color-whatsapp-dark: #16a34a;
 
-  --font-display: "Cinzel", "Noto Sans Devanagari", Georgia, serif;
-  --font-sans: "Plus Jakarta Sans", "Noto Sans Devanagari", system-ui, -apple-system, sans-serif;
+  --font-display: "Cormorant Garamond", "Noto Sans Devanagari", Georgia, serif;
+  --font-sans: "DM Sans", "Noto Sans Devanagari", system-ui, -apple-system, sans-serif;
+  --font-script: "Caveat", "Kalam", "Noto Sans Devanagari", cursive;
 }
 
 @layer base {
   html {
-    background-color: #050816;
-    color: #f8fafc;
+    background-color: #0c1119;
+    color: #f5efe2;
     font-family: var(--font-sans);
     scroll-behavior: smooth;
     -webkit-tap-highlight-color: transparent;
   }
 
+  html[lang="hi"] {
+    --font-script: "Kalam", "Noto Sans Devanagari", cursive;
+  }
+
   body {
     margin: 0;
     min-height: 100dvh;
-    background-color: #050816;
-    color: #f8fafc;
+    background-color: #0c1119;
+    color: #f5efe2;
     overflow-x: hidden;
     text-rendering: optimizeLegibility;
     -webkit-font-smoothing: antialiased;
@@ -40,105 +46,110 @@
   }
 
   :focus-visible {
-    outline: 2px solid #f5c76b;
+    outline: 2px solid #d9b878;
     outline-offset: 3px;
   }
 }
 
-/* Midnight Aurora backdrop */
-.aurora-layer {
+/* Warm candlelight backdrop (zero purple/blue neon blobs) */
+.paper-backdrop {
   position: fixed;
-  inset: -15%;
+  inset: 0;
   pointer-events: none;
   z-index: 0;
-  opacity: 0.72;
   background:
-    radial-gradient(ellipse 55% 42% at 22% 18%, rgba(30, 58, 138, 0.62) 0%, transparent 65%),
-    radial-gradient(ellipse 50% 44% at 78% 24%, rgba(91, 33, 182, 0.45) 0%, transparent 66%),
-    radial-gradient(ellipse 46% 36% at 52% 82%, rgba(201, 143, 45, 0.22) 0%, transparent 68%);
-  animation: auroraDrift 18s ease-in-out infinite alternate;
-  will-change: transform, opacity;
+    radial-gradient(ellipse 70% 55% at 50% 0%, rgba(217, 184, 120, 0.085) 0%, transparent 62%),
+    radial-gradient(ellipse 55% 45% at 50% 100%, rgba(141, 41, 47, 0.08) 0%, transparent 65%),
+    linear-gradient(180deg, #0e141e 0%, #0b1018 55%, #090d14 100%);
 }
 
-.aurora-layer-secondary {
+/* Subtle tactile cotton-paper grain overlay */
+.paper-grain {
   position: fixed;
-  inset: -10%;
+  inset: 0;
   pointer-events: none;
   z-index: 0;
-  opacity: 0.42;
-  background:
-    radial-gradient(ellipse 42% 32% at 68% 60%, rgba(56, 189, 248, 0.24) 0%, transparent 68%),
-    radial-gradient(ellipse 38% 30% at 24% 68%, rgba(124, 58, 237, 0.26) 0%, transparent 70%);
-  animation: auroraDriftReverse 24s ease-in-out infinite alternate;
-  will-change: transform;
+  opacity: 0.045;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 220 220' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 220px 220px;
 }
 
-@keyframes auroraDrift {
-  0% {
-    transform: translate3d(-2%, -1%, 0) scale(1);
-    opacity: 0.65;
-  }
-  50% {
-    transform: translate3d(2%, 2%, 0) scale(1.06);
-    opacity: 0.82;
-  }
-  100% {
-    transform: translate3d(-1%, 3%, 0) scale(1.02);
-    opacity: 0.7;
-  }
-}
-
-@keyframes auroraDriftReverse {
-  0% {
-    transform: translate3d(2%, 1%, 0) scale(1.02);
-  }
-  100% {
-    transform: translate3d(-3%, -2%, 0) scale(1.08);
-  }
-}
-
-/* Luxury glassmorphism card surface */
+/*
+ * Tactile matte linen card surface.
+ * Replaces previous frosted glass class name so untouched ad wrapper (NativeAdSlot.tsx)
+ * automatically matches the new handcrafted stationery aesthetic.
+ */
 .glass-panel {
-  background: linear-gradient(
-    145deg,
-    rgba(19, 27, 58, 0.72) 0%,
-    rgba(9, 14, 34, 0.84) 100%
-  );
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
-  border: 1px solid rgba(255, 243, 201, 0.16);
+  background: linear-gradient(170deg, #171f2c 0%, #111822 100%);
+  border: 1px solid rgba(217, 184, 120, 0.24);
   box-shadow:
-    0 24px 60px rgba(0, 0, 0, 0.55),
-    inset 0 1px 0 rgba(255, 255, 255, 0.14);
+    0 24px 54px rgba(0, 0, 0, 0.52),
+    0 1px 0 rgba(255, 248, 232, 0.05) inset;
 }
 
-.glass-pill {
-  background: rgba(15, 23, 52, 0.64);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgba(255, 255, 255, 0.14);
-}
-
-/* Subtle gold shimmer button */
-.gold-btn {
-  background: linear-gradient(135deg, #fff1be 0%, #f5c76b 48%, #d49633 100%);
-  color: #140f05;
+/* Fine double-line stationery card frame */
+.stationery-card {
+  position: relative;
+  background:
+    radial-gradient(ellipse 90% 45% at 50% 0%, rgba(217, 184, 120, 0.08) 0%, transparent 70%),
+    linear-gradient(172deg, #18202e 0%, #111722 100%);
+  border: 1px solid rgba(217, 184, 120, 0.34);
   box-shadow:
-    0 12px 32px rgba(245, 199, 107, 0.34),
-    inset 0 1px 0 rgba(255, 255, 255, 0.65);
+    0 28px 65px rgba(0, 0, 0, 0.62),
+    inset 0 0 0 1px rgba(245, 239, 226, 0.03);
 }
 
-.gold-btn:hover {
+.stationery-card::before {
+  content: "";
+  position: absolute;
+  inset: 9px;
+  border: 1px solid rgba(217, 184, 120, 0.2);
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+/* Subtle hairline button/surface */
+.quiet-control {
+  background: rgba(20, 27, 38, 0.68);
+  border: 1px solid rgba(217, 184, 120, 0.22);
+}
+
+.quiet-control:hover {
+  border-color: rgba(217, 184, 120, 0.48);
+  background: rgba(28, 37, 52, 0.85);
+}
+
+/* Matte antique-brass primary button (no neon glow) */
+.brass-btn {
+  background: linear-gradient(180deg, #e3c485 0%, #cfa862 100%);
+  color: #161108;
+  border: 1px solid rgba(255, 244, 214, 0.45);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+}
+
+.brass-btn:hover {
   filter: brightness(1.05);
 }
 
-.gold-btn:active {
-  transform: scale(0.98);
+.brass-btn:active {
+  transform: translateY(1px);
 }
 
-/* Envelope flap perspective helper */
+/* Solid warm serif ink (no gradient-text cliché) */
+.editorial-heading {
+  font-family: var(--font-display);
+  color: #f5efe2;
+  letter-spacing: 0.015em;
+}
+
+.font-handwritten {
+  font-family: var(--font-script);
+}
+
+/* Envelope perspective & woven linen texture */
 .envelope-stage {
-  perspective: 1100px;
+  perspective: 1200px;
 }
 
 .envelope-flap {
@@ -146,39 +157,48 @@
   transform-style: preserve-3d;
 }
 
-/* Gold text surface for ceremonial headline */
-.gold-foil-text {
-  background: linear-gradient(180deg, #fff8dc 0%, #f5c76b 58%, #c98f2d 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+.linen-weave {
+  background-image:
+    repeating-linear-gradient(
+      0deg,
+      rgba(255, 248, 232, 0.018) 0px,
+      rgba(255, 248, 232, 0.018) 1px,
+      transparent 1px,
+      transparent 3px
+    ),
+    repeating-linear-gradient(
+      90deg,
+      rgba(255, 248, 232, 0.014) 0px,
+      rgba(255, 248, 232, 0.014) 1px,
+      transparent 1px,
+      transparent 3px
+    );
 }
 
-/* Heart pulse glow ring */
-@keyframes pulseRing {
-  0% {
-    transform: scale(0.95);
-    opacity: 0.72;
+/* Subtle crimson wax seal button pulse */
+@keyframes sealPulse {
+  0%, 100% {
+    box-shadow:
+      0 10px 26px rgba(0, 0, 0, 0.52),
+      0 0 0 0 rgba(217, 184, 120, 0.32),
+      inset 0 2px 5px rgba(255, 220, 210, 0.25),
+      inset 0 -3px 6px rgba(45, 10, 12, 0.55);
   }
-  70% {
-    transform: scale(1.38);
-    opacity: 0;
-  }
-  100% {
-    transform: scale(1.38);
-    opacity: 0;
+  50% {
+    box-shadow:
+      0 12px 30px rgba(0, 0, 0, 0.55),
+      0 0 0 10px rgba(217, 184, 120, 0),
+      inset 0 2px 5px rgba(255, 220, 210, 0.28),
+      inset 0 -3px 6px rgba(45, 10, 12, 0.55);
   }
 }
 
-.heart-pulse-ring {
-  animation: pulseRing 2.2s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+.wax-seal-pulse {
+  animation: sealPulse 2.8s ease-in-out infinite;
 }
 
-/* Reduced motion safety */
 @media (prefers-reduced-motion: reduce) {
-  .aurora-layer,
-  .aurora-layer-secondary,
-  .heart-pulse-ring {
+  .wax-seal-pulse {
     animation: none !important;
   }
 }

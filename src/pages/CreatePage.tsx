@@ -1,9 +1,10 @@
 import { motion } from 'framer-motion'
-import { ArrowRight, Sparkles } from 'lucide-react'
+import { ArrowRight } from 'lucide-react'
 import { useState } from 'react'
 import type { FormEvent } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { SiteFooter } from '../components/SiteFooter'
+import { BrassDivider, CornerOrnament } from '../components/StationeryFlourish'
 import { StickyBannerAd } from '../components/StickyBannerAd'
 import { TopBar } from '../components/TopBar'
 import { SITE_CONFIG } from '../config/site'
@@ -21,8 +22,8 @@ export function CreatePage() {
   const [error, setError] = useState('')
 
   useDocumentMeta(
-    'Create Your New Year 2027 Greeting',
-    'Enter your name to generate a personalized Happy New Year 2027 WhatsApp link in seconds.',
+    'Write your name — New Year 2027 Card',
+    'Sign your name to create a personal Happy New Year 2027 card link for WhatsApp.',
   )
 
   const cleanedPreview = sanitizeSenderName(rawName)
@@ -48,32 +49,48 @@ export function CreatePage() {
   }
 
   return (
-    <div className="relative z-10 flex min-h-dvh flex-col pb-24">
+    <div className="relative z-10 flex min-h-dvh flex-col pb-28">
       <TopBar />
 
-      <main className="mx-auto flex w-full max-w-lg flex-1 flex-col items-center justify-center px-5 py-6">
+      <main className="mx-auto flex w-full max-w-lg flex-1 flex-col items-center justify-center px-4 py-6">
         <motion.div
-          className="glass-panel w-full rounded-3xl px-6 py-8 text-center sm:px-8 sm:py-10"
-          initial={{ opacity: 0, y: 20 }}
+          className="stationery-card linen-weave relative w-full rounded-xl px-6 py-8 text-center sm:px-9 sm:py-10"
+          initial={{ opacity: 0, y: 18 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
         >
-          <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-full border border-[#F5C76B]/35 bg-[#F5C76B]/12">
-            <Sparkles className="h-5 w-5 text-[#F5C76B]" aria-hidden="true" />
-          </div>
+          <CornerOrnament position="tl" />
+          <CornerOrnament position="tr" />
+          <CornerOrnament position="bl" />
+          <CornerOrnament position="br" />
 
-          <h1 className="font-display gold-foil-text text-2xl font-bold tracking-wide sm:text-3xl">
+          <h1 className="editorial-heading text-3xl font-semibold sm:text-4xl">
             {t.nowYourTurnTitle}
           </h1>
-          <p className="mt-2.5 text-sm text-slate-300 leading-relaxed">
+          <p className="mt-2.5 text-[15px] leading-relaxed text-[#C9C1B2] sm:text-base">
             {t.nowYourTurnSubtitle}
           </p>
 
-          <form onSubmit={handleSubmit} noValidate className="mt-7 space-y-4 text-left">
+          <BrassDivider className="my-6" />
+
+          {/* Live handwritten signature preview on card */}
+          <div className="mb-6 rounded-md border border-[#D9B878]/20 bg-[#0d131c]/70 px-4 py-4 text-center">
+            <p className="text-[11px] uppercase tracking-[0.18em] text-[#9C968B]">
+              {t.signaturePreviewLabel}
+            </p>
+            <p className="mt-2 font-display text-sm italic text-[#C9C1B2]">
+              {t.cardClosing}
+            </p>
+            <p className="font-handwritten mt-0.5 text-4xl font-semibold text-[#E8CE96] truncate">
+              — {cleanedPreview || t.defaultSender}
+            </p>
+          </div>
+
+          <form onSubmit={handleSubmit} noValidate className="space-y-5 text-left">
             <div>
               <label
                 htmlFor="sender-name-input"
-                className="mb-2 block text-xs font-semibold uppercase tracking-[0.14em] text-[#FFF3C9]/85"
+                className="mb-1.5 block text-xs font-medium uppercase tracking-[0.16em] text-[#D9B878]"
               >
                 {t.inputLabel}
               </label>
@@ -91,16 +108,16 @@ export function CreatePage() {
                 enterKeyHint="go"
                 aria-invalid={Boolean(error)}
                 aria-describedby={error ? 'name-input-error' : 'link-preview'}
-                className="w-full rounded-2xl border border-white/18 bg-[#070d22]/80 px-4 py-3.5 text-base font-medium text-white placeholder:text-slate-500 outline-none transition focus:border-[#F5C76B] focus:ring-2 focus:ring-[#F5C76B]/25"
+                className="w-full rounded-none border-0 border-b border-[#D9B878]/45 bg-transparent px-1 py-3 text-lg font-medium text-[#F5EFE2] placeholder:text-[#7F7A70] outline-none transition focus:border-[#E8CE96]"
               />
               {error ? (
-                <p id="name-input-error" role="alert" className="mt-2 text-xs font-medium text-rose-300">
+                <p id="name-input-error" role="alert" className="mt-2 text-sm text-rose-300">
                   {error}
                 </p>
               ) : (
-                <p id="link-preview" className="mt-2.5 truncate text-[11px] text-slate-400">
+                <p id="link-preview" className="mt-2.5 truncate text-xs text-[#9C968B]">
                   {t.linkPreviewLabel}:{' '}
-                  <span className="font-medium text-[#F5C76B]/90">{previewUrl}</span>
+                  <span className="text-[#D9B878]">{previewUrl}</span>
                 </p>
               )}
             </div>
@@ -108,7 +125,7 @@ export function CreatePage() {
             <button
               id="generate-greeting-btn"
               type="submit"
-              className="gold-btn inline-flex w-full items-center justify-center gap-2 rounded-full px-6 py-3.5 text-sm font-bold tracking-wide transition cursor-pointer"
+              className="brass-btn inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-md px-6 py-3 text-sm font-semibold tracking-wide transition cursor-pointer"
             >
               <span>{t.generateBtn}</span>
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -118,6 +135,7 @@ export function CreatePage() {
       </main>
 
       <SiteFooter compact />
+      {/* Untouched working bottom banner ad */}
       <StickyBannerAd placement="create_bottom" hideOnKeyboard />
     </div>
   )

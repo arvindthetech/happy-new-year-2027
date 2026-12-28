@@ -23,19 +23,21 @@ export class ErrorBoundary extends Component<Props, State> {
   public render(): ReactNode {
     if (this.state.hasError) {
       return (
-        <main className="min-h-dvh bg-[#050816] text-slate-100 flex items-center justify-center p-6 text-center">
-          <div className="glass-panel max-w-sm rounded-3xl p-8">
-            <p className="font-display text-2xl font-bold text-[#F5C76B]">WishGlow 2027</p>
-            <h1 className="mt-3 text-lg font-semibold text-white">Something went softly wrong</h1>
-            <p className="mt-2 text-sm text-slate-300">
-              Please reload the page to continue opening your New Year 2027 greeting.
+        <main className="min-h-dvh bg-[#0c1119] text-[#f5efe2] flex items-center justify-center p-6 text-center">
+          <div className="stationery-card max-w-sm rounded-xl p-8">
+            <p className="font-display text-sm tracking-[0.22em] text-[#D9B878]">01 · 01 · 2027</p>
+            <h1 className="font-display mt-3 text-2xl font-semibold text-[#F5EFE2]">
+              Something didn&apos;t load properly
+            </h1>
+            <p className="mt-2 text-sm text-[#C9C1B2]">
+              Please reload this page to open the New Year 2027 card.
             </p>
             <button
               type="button"
               onClick={() => window.location.assign('/')}
-              className="gold-btn mt-6 w-full rounded-full px-5 py-3 text-sm font-bold cursor-pointer"
+              className="brass-btn mt-6 min-h-[46px] w-full rounded-md px-5 py-2.5 text-sm font-semibold cursor-pointer"
             >
-              Return Home
+              Return to card
             </button>
           </div>
         </main>

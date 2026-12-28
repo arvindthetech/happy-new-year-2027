@@ -1,9 +1,8 @@
 import { useEffect } from 'react'
-import { SITE_CONFIG } from '../config/site'
 
 export function useDocumentMeta(title: string, description?: string): void {
   useEffect(() => {
-    document.title = `${title} | ${SITE_CONFIG.brandName}`
+    document.title = title
     if (description) {
       let tag = document.querySelector('meta[name="description"]')
       if (!tag) {

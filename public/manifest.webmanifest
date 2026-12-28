@@ -1,11 +1,11 @@
 {
-  "name": "WishGlow — Happy New Year 2027",
-  "short_name": "WishGlow 2027",
-  "description": "Send a magical, personalized Happy New Year 2027 greeting on WhatsApp in seconds.",
+  "name": "New Year 2027 Card",
+  "short_name": "2027 Card",
+  "description": "Open a personal Happy New Year 2027 card and send your own on WhatsApp.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#050816",
-  "theme_color": "#050816",
+  "background_color": "#0c1119",
+  "theme_color": "#0c1119",
   "orientation": "portrait",
   "icons": [
     {

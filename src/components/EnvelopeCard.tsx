@@ -1,131 +1,193 @@
 import { motion } from 'framer-motion'
-import { Heart, Sparkles } from 'lucide-react'
+import { Heart } from 'lucide-react'
 
 interface EnvelopeCardProps {
-  isOpen: boolean
-  hintText: string
-  openingText: string
+  isOpen?: boolean
+  interactive?: boolean
+  onOpen?: () => void
+  hintText?: string
+  addressLine?: string
+  buttonAriaLabel?: string
 }
 
-export function EnvelopeCard({ isOpen, hintText, openingText }: EnvelopeCardProps) {
-  return (
-    <div className="flex flex-col items-center justify-center gap-6 px-4">
-      <div className="envelope-stage relative w-[min(90vw,340px)] h-[228px]">
-        {/* Ambient golden halo beneath envelope */}
-        <motion.div
-          className="absolute -inset-4 rounded-3xl bg-[radial-gradient(circle,rgba(245,199,107,0.32)_0%,transparent_70%)] blur-2xl"
-          animate={{ opacity: isOpen ? 0.95 : 0.45, scale: isOpen ? 1.08 : 0.96 }}
-          transition={{ duration: 0.9 }}
-          aria-hidden="true"
-        />
+/**
+ * Tactile woven midnight-linen envelope sealed with an embossed crimson wax seal.
+ * Used both as the interactive hero centerpiece on `/` and during the unsealing
+ * transition on `/open`.
+ */
+export function EnvelopeCard({
+  isOpen = false,
+  interactive = false,
+  onOpen,
+  hintText,
+  addressLine,
+  buttonAriaLabel = 'Tap the wax seal to open',
+}: EnvelopeCardProps) {
+  const envelopeVisual = (
+    <div className="envelope-stage relative w-[min(90vw,356px)] h-[232px] select-none">
+      {/* Grounded contact shadow */}
+      <div
+        className="pointer-events-none absolute -bottom-3 left-6 right-6 h-8 rounded-[50%] bg-black/55 blur-xl"
+        aria-hidden="true"
+      />
 
-        {/* Envelope Back Body */}
-        <div
-          className="relative w-full h-full rounded-2xl overflow-hidden border border-[#F5C76B]/30 shadow-[0_28px_60px_rgba(0,0,0,0.65)]"
+      {/* Envelope Back Body */}
+      <div
+        className="linen-weave relative w-full h-full overflow-hidden rounded-lg border border-[#D9B878]/32 shadow-[0_24px_55px_rgba(0,0,0,0.62)]"
+        style={{
+          backgroundColor: '#182130',
+          backgroundImage:
+            'linear-gradient(162deg, #1d2738 0%, #141c29 62%, #101622 100%)',
+        }}
+      >
+        {/* Inner cream letter peeking out as the flap lifts */}
+        <motion.div
+          className="linen-weave absolute left-5 right-5 top-5 h-[182px] rounded-md border border-[#D9B878]/55 flex flex-col items-center justify-center gap-1.5 text-center shadow-lg"
           style={{
-            background: 'linear-gradient(160deg, #13214b 0%, #0a122c 65%, #070b1f 100%)',
+            background: 'linear-gradient(165deg, #f7f1e3 0%, #ece0c7 100%)',
           }}
-        >
-          {/* Inner cream/gold letter peeking out as flap opens */}
-          <motion.div
-            className="absolute left-5 right-5 top-4 h-[184px] rounded-xl border border-[#F5C76B]/55 flex flex-col items-center justify-center gap-2 text-center shadow-xl"
-            style={{
-              background: 'linear-gradient(165deg, #fff9e6 0%, #f8e5b2 55%, #ebd08c 100%)',
-            }}
-            initial={{ y: 22, opacity: 0.92 }}
-            animate={
-              isOpen
-                ? { y: -76, opacity: 1, scale: 1.03 }
-                : { y: 22, opacity: 0.92, scale: 1 }
-            }
-            transition={{ duration: 0.85, delay: isOpen ? 0.36 : 0, ease: [0.22, 1, 0.36, 1] }}
-          >
-            <Sparkles className="h-5 w-5 text-[#9a6a18]" aria-hidden="true" />
-            <p className="font-display text-lg font-bold tracking-wider text-[#3b2504]">
-              2027
-            </p>
-            <p className="text-xs font-medium text-[#6e4a10]">{openingText}</p>
-          </motion.div>
-
-          {/* Left fold */}
-          <div
-            className="absolute inset-0 pointer-events-none"
-            style={{
-              background: 'linear-gradient(135deg, rgba(25,42,92,0.96) 0%, rgba(11,18,44,0.98) 100%)',
-              clipPath: 'polygon(0 0, 52% 54%, 0 100%)',
-            }}
-          />
-          {/* Right fold */}
-          <div
-            className="absolute inset-0 pointer-events-none"
-            style={{
-              background: 'linear-gradient(225deg, rgba(30,48,102,0.96) 0%, rgba(10,16,38,0.98) 100%)',
-              clipPath: 'polygon(100% 0, 48% 54%, 100% 100%)',
-            }}
-          />
-          {/* Bottom fold */}
-          <div
-            className="absolute inset-0 pointer-events-none border-t border-white/10"
-            style={{
-              background: 'linear-gradient(0deg, #0d1636 0%, #172554 100%)',
-              clipPath: 'polygon(0 100%, 50% 48%, 100% 100%)',
-            }}
-          />
-          {/* Gold hairline seam accents */}
-          <svg
-            viewBox="0 0 340 228"
-            className="absolute inset-0 w-full h-full pointer-events-none opacity-45"
-            aria-hidden="true"
-          >
-            <line x1="0" y1="228" x2="170" y2="110" stroke="#F5C76B" strokeWidth="1" />
-            <line x1="340" y1="228" x2="170" y2="110" stroke="#F5C76B" strokeWidth="1" />
-          </svg>
-        </div>
-
-        {/* Animated Top Flap */}
-        <motion.div
-          className="envelope-flap absolute left-0 right-0 top-0 h-[126px] pointer-events-none z-10"
-          initial={{ rotateX: 0 }}
-          animate={{ rotateX: isOpen ? -172 : 0 }}
-          transition={{ duration: 0.72, ease: [0.32, 0.72, 0, 1] }}
-        >
-          <div
-            className="w-full h-full rounded-t-2xl shadow-lg"
-            style={{
-              background: 'linear-gradient(180deg, #1e3168 0%, #121f46 100%)',
-              clipPath: 'polygon(0 0, 100% 0, 50% 96%)',
-              borderTop: '1px solid rgba(255,243,201,0.35)',
-            }}
-          />
-        </motion.div>
-
-        {/* Golden Wax Heart Seal */}
-        <motion.div
-          className="absolute left-1/2 top-[108px] -translate-x-1/2 -translate-y-1/2 z-20 flex h-16 w-16 items-center justify-center rounded-full shadow-[0_10px_28px_rgba(245,199,107,0.5)]"
-          style={{
-            background: 'radial-gradient(circle at 32% 28%, #fff3c9 0%, #f5c76b 52%, #b67d1e 100%)',
-            border: '2px solid rgba(255,255,255,0.45)',
-          }}
+          initial={{ y: 24, opacity: 0.94 }}
           animate={
             isOpen
-              ? { scale: [1, 1.18, 0.4], opacity: [1, 1, 0], y: -22 }
-              : { scale: [1, 1.06, 1], opacity: 1, y: 0 }
+              ? { y: -76, opacity: 1, scale: 1.02 }
+              : { y: 24, opacity: 0.94, scale: 1 }
           }
-          transition={{ duration: isOpen ? 0.48 : 1.8, repeat: isOpen ? 0 : Infinity }}
+          transition={{ duration: 0.85, delay: isOpen ? 0.34 : 0, ease: [0.22, 1, 0.36, 1] }}
+        >
+          <span className="text-[10px] font-medium uppercase tracking-[0.22em] text-[#7a6440]">
+            01 · 01 · 2027
+          </span>
+          <p className="font-display text-2xl font-semibold text-[#1f1c17]">
+            Happy New Year
+          </p>
+        </motion.div>
+
+        {/* Left fold */}
+        <div
+          className="pointer-events-none absolute inset-0"
+          style={{
+            background: 'linear-gradient(135deg, #1e293b 0%, #151e2c 100%)',
+            clipPath: 'polygon(0 0, 52% 54%, 0 100%)',
+          }}
+        />
+        {/* Right fold */}
+        <div
+          className="pointer-events-none absolute inset-0"
+          style={{
+            background: 'linear-gradient(225deg, #212d40 0%, #141c29 100%)',
+            clipPath: 'polygon(100% 0, 48% 54%, 100% 100%)',
+          }}
+        />
+        {/* Bottom fold */}
+        <div
+          className="pointer-events-none absolute inset-0"
+          style={{
+            background: 'linear-gradient(0deg, #151d2b 0%, #1c2637 100%)',
+            clipPath: 'polygon(0 100%, 50% 47%, 100% 100%)',
+          }}
+        />
+
+        {/* Delicate brass hairline fold seams */}
+        <svg
+          viewBox="0 0 356 232"
+          className="pointer-events-none absolute inset-0 w-full h-full opacity-40"
           aria-hidden="true"
         >
-          <Heart className="h-7 w-7 fill-[#593805] text-[#593805]" />
-        </motion.div>
+          <line x1="0" y1="232" x2="178" y2="109" stroke="#D9B878" strokeWidth="0.9" />
+          <line x1="356" y1="232" x2="178" y2="109" stroke="#D9B878" strokeWidth="0.9" />
+          <line x1="0" y1="0" x2="178" y2="118" stroke="#D9B878" strokeWidth="0.6" opacity="0.45" />
+          <line x1="356" y1="0" x2="178" y2="118" stroke="#D9B878" strokeWidth="0.6" opacity="0.45" />
+        </svg>
+
+        {/* Quiet postage stamp / year corner mark when closed */}
+        {!isOpen && (
+          <div
+            className="pointer-events-none absolute right-3.5 top-3.5 z-[5] rounded-[2px] border border-dashed border-[#D9B878]/45 px-2 py-1 text-[9px] font-medium tracking-[0.18em] text-[#D9B878]/75"
+            aria-hidden="true"
+          >
+            2027
+          </div>
+        )}
+
+        {/* Quiet address line on bottom of envelope */}
+        {addressLine && !isOpen && (
+          <p className="pointer-events-none absolute inset-x-4 bottom-4 z-[5] text-center font-handwritten text-xl text-[#F5EFE2]/82 truncate">
+            {addressLine}
+          </p>
+        )}
       </div>
 
-      <motion.p
-        className="text-sm font-medium tracking-wide text-[#FFF3C9]/85"
-        initial={{ opacity: 0, y: 8 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.4 }}
+      {/* Animated Top Flap */}
+      <motion.div
+        className="envelope-flap pointer-events-none absolute left-0 right-0 top-0 h-[126px] z-10"
+        initial={{ rotateX: 0 }}
+        animate={{ rotateX: isOpen ? -172 : 0 }}
+        transition={{ duration: 0.72, ease: [0.32, 0.72, 0, 1] }}
       >
-        {hintText}
-      </motion.p>
+        <div
+          className="linen-weave w-full h-full rounded-t-lg shadow-[0_6px_18px_rgba(0,0,0,0.45)]"
+          style={{
+            background: 'linear-gradient(180deg, #222e42 0%, #172030 100%)',
+            clipPath: 'polygon(0 0, 100% 0, 50% 96%)',
+            borderTop: '1px solid rgba(217, 184, 120, 0.42)',
+          }}
+        />
+      </motion.div>
+
+      {/* Embossed Crimson Wax Seal */}
+      <motion.div
+        className={`absolute left-1/2 top-[110px] -translate-x-1/2 -translate-y-1/2 z-20 flex h-[62px] w-[62px] items-center justify-center rounded-full border border-[#c66863]/55 ${
+          interactive && !isOpen ? 'wax-seal-pulse' : ''
+        }`}
+        style={{
+          background:
+            'radial-gradient(circle at 34% 28%, #b33b41 0%, #8d292f 56%, #5a151a 100%)',
+          boxShadow:
+            '0 10px 24px rgba(0,0,0,0.52), inset 0 2px 5px rgba(255,215,205,0.22), inset 0 -3px 6px rgba(40,8,10,0.6)',
+        }}
+        animate={
+          isOpen
+            ? { scale: [1, 1.14, 0.35], opacity: [1, 1, 0], y: -18 }
+            : { scale: 1, opacity: 1, y: 0 }
+        }
+        transition={{ duration: 0.45 }}
+        aria-hidden="true"
+      >
+        <div className="flex h-[46px] w-[46px] items-center justify-center rounded-full border border-[#F5EFE2]/22">
+          <Heart className="h-5 w-5 fill-[#E8CE96]/90 text-[#E8CE96]/90" />
+        </div>
+      </motion.div>
+    </div>
+  )
+
+  return (
+    <div className="flex flex-col items-center justify-center gap-5 px-3">
+      {interactive && onOpen ? (
+        <motion.button
+          id="tap-heart-btn"
+          type="button"
+          onClick={onOpen}
+          whileHover={{ y: -3, scale: 1.015 }}
+          whileTap={{ scale: 0.985 }}
+          aria-label={buttonAriaLabel}
+          className="cursor-pointer rounded-lg bg-transparent p-0 border-0 focus-visible:outline-offset-8"
+        >
+          {envelopeVisual}
+        </motion.button>
+      ) : (
+        envelopeVisual
+      )}
+
+      {hintText && (
+        <motion.p
+          className="text-sm font-medium tracking-wide text-[#D9B878]"
+          initial={{ opacity: 0, y: 6 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.4 }}
+        >
+          {hintText}
+        </motion.p>
+      )}
     </div>
   )
 }

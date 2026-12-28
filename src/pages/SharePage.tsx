@@ -1,9 +1,10 @@
 import confetti from 'canvas-confetti'
 import { motion } from 'framer-motion'
-import { Check, Copy, ExternalLink, MessageCircle, PencilLine, Share2, Sparkles } from 'lucide-react'
+import { Check, CheckCheck, Copy, ExternalLink, MessageCircle, PencilLine, Share2 } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import { Link, Navigate, useSearchParams } from 'react-router-dom'
 import { SiteFooter } from '../components/SiteFooter'
+import { BrassDivider, CornerOrnament } from '../components/StationeryFlourish'
 import { StickyBannerAd } from '../components/StickyBannerAd'
 import { TopBar } from '../components/TopBar'
 import { useDocumentMeta } from '../hooks/useDocumentMeta'
@@ -25,8 +26,8 @@ export function SharePage() {
   const [copied, setCopied] = useState(false)
 
   useDocumentMeta(
-    sender ? `Share ${sender}'s 2027 Greeting` : 'Share Your 2027 Greeting',
-    'Share your personalized Happy New Year 2027 greeting on WhatsApp.',
+    sender ? `Share ${sender}'s 2027 Card` : 'Share Your 2027 Card',
+    'Share your personal Happy New Year 2027 card on WhatsApp.',
   )
 
   useEffect(() => {
@@ -34,10 +35,10 @@ export function SharePage() {
     const reduced = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false
     if (!reduced) {
       confetti({
-        particleCount: 42,
-        spread: 65,
-        origin: { y: 0.55 },
-        colors: ['#FFF3C9', '#F5C76B', '#25D366', '#FFFFFF'],
+        particleCount: 34,
+        spread: 60,
+        origin: { y: 0.56 },
+        colors: ['#F5EFE2', '#E3C485', '#D9B878'],
         disableForReducedMotion: true,
       })
     }
@@ -66,7 +67,7 @@ export function SharePage() {
     if (!canNativeShare) return
     try {
       await navigator.share({
-        title: `${sender} sent you a New Year 2027 surprise`,
+        title: `${sender} sent you a New Year 2027 card`,
         text: t.whatsappMessage(sender, shareUrl),
         url: shareUrl,
       })
@@ -77,60 +78,71 @@ export function SharePage() {
   }
 
   return (
-    <div className="relative z-10 flex min-h-dvh flex-col pb-24">
+    <div className="relative z-10 flex min-h-dvh flex-col pb-28">
       <TopBar />
 
-      <main className="mx-auto flex w-full max-w-lg flex-1 flex-col items-center justify-center px-5 py-6">
+      <main className="mx-auto flex w-full max-w-lg flex-1 flex-col items-center justify-center px-4 py-6">
         <motion.div
-          className="glass-panel w-full rounded-3xl px-6 py-8 text-center sm:px-8"
-          initial={{ opacity: 0, scale: 0.95, y: 16 }}
-          animate={{ opacity: 1, scale: 1, y: 0 }}
-          transition={{ duration: 0.45 }}
+          className="stationery-card linen-weave relative w-full rounded-xl px-5 py-8 text-center sm:px-8 sm:py-9"
+          initial={{ opacity: 0, y: 14 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.42 }}
         >
-          <motion.div
-            className="mx-auto mb-4 inline-flex items-center gap-1.5 rounded-full border border-emerald-400/35 bg-emerald-500/12 px-3.5 py-1 text-xs font-semibold text-emerald-300"
-            initial={{ scale: 0.8, opacity: 0 }}
-            animate={{ scale: 1, opacity: 1 }}
-            transition={{ delay: 0.15 }}
-          >
-            <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
-            <span>{t.shareThankYou}</span>
-          </motion.div>
+          <CornerOrnament position="tl" />
+          <CornerOrnament position="tr" />
+          <CornerOrnament position="bl" />
+          <CornerOrnament position="br" />
 
-          <h1 className="font-display gold-foil-text text-2xl font-bold tracking-wide sm:text-3xl">
+          <p className="text-[11px] font-medium uppercase tracking-[0.22em] text-[#D9B878]">
+            {t.shareThankYou}
+          </p>
+          <h1 className="editorial-heading mt-2 text-3xl font-semibold sm:text-4xl">
             {t.shareTitle}
           </h1>
-          <p className="mt-2 text-sm text-slate-300">{t.shareSubtitle}</p>
+          <p className="mt-2 text-[15px] text-[#C9C1B2]">{t.shareSubtitle}</p>
 
-          {/* Compact WhatsApp preview card */}
-          <div className="mt-6 overflow-hidden rounded-2xl border border-white/12 bg-[#0b1623] text-left shadow-lg">
-            <img
-              src="/og-preview.jpg"
-              alt="New Year 2027 golden wax-sealed envelope preview"
-              className="aspect-[1200/630] w-full object-cover"
-              loading="eager"
-            />
-            <div className="px-3.5 py-3">
-              <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-emerald-300/85">
-                {t.whatsappPreviewHint}
+          <BrassDivider className="my-5" />
+
+          {/* Realistic WhatsApp chat bubble preview */}
+          <div className="rounded-lg border border-white/10 bg-[#0b141a] p-3 text-left">
+            <p className="mb-2 text-[10px] font-medium uppercase tracking-[0.14em] text-[#8696a0]">
+              {t.whatsappPreviewHint}
+            </p>
+            <div className="ml-auto max-w-[92%] rounded-lg rounded-tr-none bg-[#005c4b] p-1.5 shadow-sm">
+              <div className="overflow-hidden rounded-md bg-[#025144]">
+                <img
+                  src="/og-preview.jpg"
+                  alt="Envelope sealed with a golden heart wax seal"
+                  className="aspect-[1200/630] w-full object-cover"
+                  loading="eager"
+                />
+                <div className="px-2.5 py-2">
+                  <p className="text-xs font-semibold leading-snug text-[#e9edef]">
+                    {lang === 'hi'
+                      ? `${sender} ने आपके लिए नए साल 2027 का कार्ड भेजा है`
+                      : `${sender} sent you a New Year 2027 card`}
+                  </p>
+                  <p className="mt-0.5 truncate text-[11px] text-[#a7c4be]">{shareUrl}</p>
+                </div>
+              </div>
+              <p className="mt-1.5 px-1 text-[13px] leading-snug text-[#e9edef]">
+                {t.whatsappBubbleCaption(sender)}
               </p>
-              <p className="mt-0.5 text-sm font-semibold text-white">
-                {lang === 'hi'
-                  ? `${sender} ने आपके लिए 2027 का सरप्राइज़ भेजा है`
-                  : `${sender} sent you a New Year 2027 surprise`}
-              </p>
-              <p className="mt-1 truncate text-xs text-slate-400">{shareUrl}</p>
+              <div className="mt-0.5 flex items-center justify-end gap-1 px-1 text-[10px] text-[#a7c4be]">
+                <span>12:00 AM</span>
+                <CheckCheck className="h-3.5 w-3.5 text-[#53bdeb]" aria-hidden="true" />
+              </div>
             </div>
           </div>
 
-          {/* Primary WhatsApp Share CTA */}
+          {/* Primary WhatsApp CTA */}
           <a
             id="whatsapp-share-btn"
             href={whatsappUrl}
             target="_blank"
             rel="noopener noreferrer"
             onClick={() => trackEvent('whatsapp_share_click')}
-            className="mt-6 inline-flex w-full items-center justify-center gap-2.5 rounded-full bg-[#25D366] px-6 py-4 text-base font-bold text-[#052e16] shadow-[0_14px_34px_rgba(37,211,102,0.34)] transition hover:bg-[#2ee071] active:scale-[0.98]"
+            className="mt-6 inline-flex min-h-[52px] w-full items-center justify-center gap-2.5 rounded-md bg-[#25D366] px-6 py-3.5 text-base font-bold text-[#052e16] shadow-[0_8px_22px_rgba(0,0,0,0.38)] transition hover:bg-[#2ee071] active:translate-y-[1px]"
           >
             <MessageCircle className="h-5 w-5 fill-[#052e16]" aria-hidden="true" />
             <span>{t.whatsappBtn}</span>
@@ -142,7 +154,7 @@ export function SharePage() {
               id="copy-link-btn"
               type="button"
               onClick={handleCopy}
-              className="glass-pill inline-flex w-full items-center justify-center gap-2 rounded-full px-4 py-3 text-sm font-semibold text-slate-100 transition hover:border-[#F5C76B]/50 cursor-pointer"
+              className="quiet-control inline-flex min-h-[46px] w-full items-center justify-center gap-2 rounded-md px-4 py-2.5 text-sm font-medium text-[#F5EFE2] transition cursor-pointer"
             >
               {copied ? (
                 <>
@@ -151,7 +163,7 @@ export function SharePage() {
                 </>
               ) : (
                 <>
-                  <Copy className="h-4 w-4 text-[#F5C76B]" aria-hidden="true" />
+                  <Copy className="h-4 w-4 text-[#D9B878]" aria-hidden="true" />
                   <span>{t.copyLinkBtn}</span>
                 </>
               )}
@@ -162,9 +174,9 @@ export function SharePage() {
                 id="native-share-btn"
                 type="button"
                 onClick={handleNativeShare}
-                className="glass-pill inline-flex w-full items-center justify-center gap-2 rounded-full px-4 py-3 text-sm font-semibold text-slate-100 transition hover:border-[#F5C76B]/50 cursor-pointer"
+                className="quiet-control inline-flex min-h-[46px] w-full items-center justify-center gap-2 rounded-md px-4 py-2.5 text-sm font-medium text-[#F5EFE2] transition cursor-pointer"
               >
-                <Share2 className="h-4 w-4 text-[#F5C76B]" aria-hidden="true" />
+                <Share2 className="h-4 w-4 text-[#D9B878]" aria-hidden="true" />
                 <span>{t.nativeShareBtn}</span>
               </button>
             ) : (
@@ -173,25 +185,25 @@ export function SharePage() {
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={() => trackEvent('whatsapp_share_again_click')}
-                className="glass-pill inline-flex w-full items-center justify-center gap-2 rounded-full px-4 py-3 text-sm font-semibold text-slate-100 transition hover:border-[#F5C76B]/50"
+                className="quiet-control inline-flex min-h-[46px] w-full items-center justify-center gap-2 rounded-md px-4 py-2.5 text-sm font-medium text-[#F5EFE2] transition"
               >
-                <Share2 className="h-4 w-4 text-[#F5C76B]" aria-hidden="true" />
+                <Share2 className="h-4 w-4 text-[#D9B878]" aria-hidden="true" />
                 <span>{t.shareAgainBtn}</span>
               </a>
             )}
           </div>
 
-          <div className="mt-6 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 border-t border-white/10 pt-5 text-xs font-medium text-slate-300">
+          <div className="mt-6 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 border-t border-[#D9B878]/18 pt-5 text-xs font-medium text-[#C9C1B2]">
             <Link
               to={buildRouteWithSender('/', sender)}
-              className="inline-flex items-center gap-1.5 transition hover:text-[#F5C76B]"
+              className="inline-flex min-h-[32px] items-center gap-1.5 transition hover:text-[#E3C485]"
             >
               <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
               <span>{t.previewGreetingBtn}</span>
             </Link>
             <Link
               to="/create"
-              className="inline-flex items-center gap-1.5 transition hover:text-[#F5C76B]"
+              className="inline-flex min-h-[32px] items-center gap-1.5 transition hover:text-[#E3C485]"
             >
               <PencilLine className="h-3.5 w-3.5" aria-hidden="true" />
               <span>{t.editNameBtn}</span>
@@ -201,6 +213,7 @@ export function SharePage() {
       </main>
 
       <SiteFooter compact />
+      {/* Untouched working bottom banner ad */}
       <StickyBannerAd placement="share_bottom" />
     </div>
   )

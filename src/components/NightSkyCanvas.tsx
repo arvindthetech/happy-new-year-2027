@@ -1,32 +1,32 @@
 import { useEffect, useRef } from 'react'
 
-interface Snowflake {
+interface Mote {
   x: number
   y: number
   r: number
   vx: number
   vy: number
   alpha: number
-  gold: boolean
+  phase: number
 }
 
-interface Spark {
+interface Ember {
   x: number
   y: number
   vx: number
   vy: number
-  alpha: number
   life: number
   maxLife: number
   color: string
   size: number
 }
 
-const FIREWORK_COLORS = ['#FFF3C9', '#F5C76B', '#93C5FD', '#C4B5FD', '#FDE68A', '#FFFFFF']
+const CELEBRATION_GOLD = ['#F5EFE2', '#E3C485', '#D9B878', '#C99B4E']
 
 /**
- * Adaptive 60fps canvas sky combining snow, soft gold dust, and subtle background fireworks.
- * Scales particle count down automatically for small screens and honors prefers-reduced-motion.
+ * Calm candlelight background with drifting warm gold dust motes and fine paper grain.
+ * Lightweight on battery/GPU for budget Android devices. Fires gentle gold sky sparks
+ * only when celebration mode is active.
  */
 export function NightSkyCanvas({ fireworksBoost = false }: { fireworksBoost?: boolean }) {
   const canvasRef = useRef<HTMLCanvasElement | null>(null)
@@ -62,59 +62,51 @@ export function NightSkyCanvas({ fireworksBoost = false }: { fireworksBoost?: bo
 
     resize()
 
-    const flakeCount = reducedMotion ? 16 : isLowPower ? 36 : 64
-    const flakes: Snowflake[] = Array.from({ length: flakeCount }, () => ({
+    const moteCount = reducedMotion ? 12 : isLowPower ? 22 : 34
+    const motes: Mote[] = Array.from({ length: moteCount }, () => ({
       x: Math.random() * width,
       y: Math.random() * height,
-      r: Math.random() * 2.1 + 0.6,
-      vx: (Math.random() - 0.5) * 0.25,
-      vy: Math.random() * 0.55 + 0.22,
-      alpha: Math.random() * 0.55 + 0.2,
-      gold: Math.random() > 0.72,
+      r: Math.random() * 1.6 + 0.55,
+      vx: (Math.random() - 0.5) * 0.16,
+      vy: -(Math.random() * 0.2 + 0.08),
+      alpha: Math.random() * 0.34 + 0.1,
+      phase: Math.random() * Math.PI * 2,
     }))
 
-    const sparks: Spark[] = []
-    let nextBurst = 700
+    const embers: Ember[] = []
+    let nextBurst = 400
     let rafId = 0
     let lastTime = performance.now()
     let paused = false
 
-    const spawnFirework = () => {
-      const cx = width * (0.14 + Math.random() * 0.72)
-      const cy = height * (0.12 + Math.random() * 0.36)
-      const color = FIREWORK_COLORS[Math.floor(Math.random() * FIREWORK_COLORS.length)]
-      const count = isLowPower ? 20 : 32
+    const spawnGoldBurst = () => {
+      const cx = width * (0.18 + Math.random() * 0.64)
+      const cy = height * (0.14 + Math.random() * 0.32)
+      const count = isLowPower ? 18 : 28
       for (let i = 0; i < count; i++) {
-        const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.14
-        const speed = 1.2 + Math.random() * (boostRef.current ? 3.2 : 2.1)
-        sparks.push({
+        const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.18
+        const speed = 1.1 + Math.random() * 2.4
+        embers.push({
           x: cx,
           y: cy,
           vx: Math.cos(angle) * speed,
           vy: Math.sin(angle) * speed,
-          alpha: 1,
           life: 0,
-          maxLife: 52 + Math.random() * 34,
-          color: i % 3 === 0 ? '#FFFFFF' : color,
-          size: 1.2 + Math.random() * 1.4,
+          maxLife: 48 + Math.random() * 30,
+          color: CELEBRATION_GOLD[i % CELEBRATION_GOLD.length],
+          size: 1.1 + Math.random() * 1.3,
         })
       }
     }
 
-    const drawStatic = () => {
+    if (reducedMotion) {
       ctx.clearRect(0, 0, width, height)
-      for (const f of flakes) {
+      for (const m of motes) {
         ctx.beginPath()
-        ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2)
-        ctx.fillStyle = f.gold
-          ? `rgba(245, 199, 107, ${f.alpha})`
-          : `rgba(241, 245, 249, ${f.alpha * 0.75})`
+        ctx.arc(m.x, m.y, m.r, 0, Math.PI * 2)
+        ctx.fillStyle = `rgba(217, 184, 120, ${m.alpha})`
         ctx.fill()
       }
-    }
-
-    if (reducedMotion) {
-      drawStatic()
       window.addEventListener('resize', resize)
       return () => window.removeEventListener('resize', resize)
     }
@@ -127,48 +119,50 @@ export function NightSkyCanvas({ fireworksBoost = false }: { fireworksBoost?: bo
 
       ctx.clearRect(0, 0, width, height)
 
-      // Falling snow & drifting gold dust
-      for (const f of flakes) {
-        f.x += f.vx * factor
-        f.y += f.vy * factor
-        if (f.y > height + 8) {
-          f.y = -8
-          f.x = Math.random() * width
+      // Subtle rising warm dust motes
+      for (const m of motes) {
+        m.phase += 0.015 * factor
+        m.x += (m.vx + Math.sin(m.phase) * 0.08) * factor
+        m.y += m.vy * factor
+        if (m.y < -8) {
+          m.y = height + 8
+          m.x = Math.random() * width
         }
-        if (f.x < -8) f.x = width + 8
-        if (f.x > width + 8) f.x = -8
+        if (m.x < -8) m.x = width + 8
+        if (m.x > width + 8) m.x = -8
 
+        const twinkle = m.alpha * (0.7 + 0.3 * Math.sin(m.phase * 1.4))
         ctx.beginPath()
-        ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2)
-        ctx.fillStyle = f.gold
-          ? `rgba(245, 199, 107, ${f.alpha})`
-          : `rgba(226, 232, 240, ${f.alpha * 0.75})`
+        ctx.arc(m.x, m.y, m.r, 0, Math.PI * 2)
+        ctx.fillStyle = `rgba(227, 196, 133, ${twinkle})`
         ctx.fill()
       }
 
-      // Soft fireworks bursts
-      nextBurst -= dt
-      if (nextBurst <= 0 && sparks.length < 180) {
-        spawnFirework()
-        nextBurst = boostRef.current ? 460 + Math.random() * 480 : 1850 + Math.random() * 1900
+      // Gentle celebration gold bursts only when triggered
+      if (boostRef.current) {
+        nextBurst -= dt
+        if (nextBurst <= 0 && embers.length < 120) {
+          spawnGoldBurst()
+          nextBurst = 650 + Math.random() * 550
+        }
       }
 
-      for (let i = sparks.length - 1; i >= 0; i--) {
-        const s = sparks[i]
+      for (let i = embers.length - 1; i >= 0; i--) {
+        const s = embers[i]
         s.life += factor
         s.x += s.vx * factor
         s.y += s.vy * factor
-        s.vy += 0.022 * factor
-        s.vx *= 0.985
-        s.vy *= 0.985
-        s.alpha = Math.max(0, 1 - s.life / s.maxLife)
+        s.vy += 0.025 * factor
+        s.vx *= 0.98
+        s.vy *= 0.98
+        const alpha = Math.max(0, 1 - s.life / s.maxLife)
 
         if (s.life >= s.maxLife) {
-          sparks.splice(i, 1)
+          embers.splice(i, 1)
           continue
         }
 
-        ctx.globalAlpha = s.alpha
+        ctx.globalAlpha = alpha
         ctx.beginPath()
         ctx.arc(s.x, s.y, s.size, 0, Math.PI * 2)
         ctx.fillStyle = s.color
@@ -203,8 +197,8 @@ export function NightSkyCanvas({ fireworksBoost = false }: { fireworksBoost?: bo
 
   return (
     <div className="fixed inset-0 pointer-events-none overflow-hidden z-0" aria-hidden="true">
-      <div className="aurora-layer" />
-      <div className="aurora-layer-secondary" />
+      <div className="paper-backdrop" />
+      <div className="paper-grain" />
       <canvas ref={canvasRef} className="absolute inset-0 block w-full h-full" />
     </div>
   )

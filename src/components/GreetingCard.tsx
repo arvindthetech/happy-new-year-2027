@@ -1,95 +1,107 @@
 import { motion } from 'framer-motion'
-import { Heart, Sparkles } from 'lucide-react'
+import { ArrowRight, RotateCcw } from 'lucide-react'
 import { useLanguage } from '../hooks/useLanguage'
+import { BrassDivider, CornerOrnament } from './StationeryFlourish'
 
 interface GreetingCardProps {
   senderName: string
-  onCelebrate?: () => void
-  showAction?: boolean
+  celebrated: boolean
+  onPassAlong: () => void
+  onReplay: () => void
 }
 
-export function GreetingCard({ senderName, onCelebrate, showAction = false }: GreetingCardProps) {
+/**
+ * Editorial midnight-linen keepsake card with double brass frame, hand-drawn
+ * corner ornaments, a warm 3-line human letter (2A), and handwritten ink signature.
+ */
+export function GreetingCard({
+  senderName,
+  celebrated,
+  onPassAlong,
+  onReplay,
+}: GreetingCardProps) {
   const { t } = useLanguage()
 
   return (
     <motion.article
-      className="glass-panel relative w-full max-w-md overflow-hidden rounded-3xl px-6 py-8 text-center sm:px-9 sm:py-10"
-      initial={{ opacity: 0, y: 34, scale: 0.94 }}
+      className="stationery-card linen-weave relative w-full max-w-md rounded-xl px-7 py-9 text-center sm:px-10 sm:py-11"
+      initial={{ opacity: 0, y: 28, scale: 0.96 }}
       animate={{ opacity: 1, y: 0, scale: 1 }}
       transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
     >
-      {/* Subtle top shimmer */}
-      <div
-        className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#F5C76B]/80 to-transparent"
-        aria-hidden="true"
-      />
-      <div
-        className="pointer-events-none absolute -top-24 left-1/2 h-48 w-64 -translate-x-1/2 rounded-full bg-[#F5C76B]/14 blur-3xl"
-        aria-hidden="true"
-      />
+      <CornerOrnament position="tl" />
+      <CornerOrnament position="tr" />
+      <CornerOrnament position="bl" />
+      <CornerOrnament position="br" />
 
-      <motion.div
-        className="mx-auto mb-4 flex h-11 w-11 items-center justify-center rounded-full border border-[#F5C76B]/35 bg-[#F5C76B]/10"
-        initial={{ scale: 0.5, opacity: 0 }}
-        animate={{ scale: 1, opacity: 1 }}
-        transition={{ delay: 0.15, duration: 0.45 }}
-        aria-hidden="true"
-      >
-        <Sparkles className="h-5 w-5 text-[#F5C76B]" />
-      </motion.div>
+      <p className="text-[11px] font-medium uppercase tracking-[0.24em] text-[#D9B878]/90">
+        {t.cardEyebrow}
+      </p>
 
-      <h1 className="font-display gold-foil-text text-2xl font-bold tracking-[0.06em] sm:text-3xl leading-snug">
+      <h1 className="editorial-heading mt-3 text-3xl font-semibold leading-tight sm:text-[2.2rem]">
         {t.cardHeading}
       </h1>
 
-      <p className="mt-3 text-sm font-medium text-slate-300 sm:text-base">{t.cardIntro}</p>
+      <BrassDivider className="my-5" />
 
-      <ul className="mt-6 space-y-2.5">
-        {t.wishes.map((wish, idx) => (
-          <motion.li
-            key={wish}
-            className="text-lg font-semibold tracking-wide text-[#FFF8E6] sm:text-xl"
-            initial={{ opacity: 0, y: 10 }}
+      {/* 2A: Warm 3-line human letter with comfortable reading size for all ages */}
+      <div className="space-y-4 text-left text-[16px] leading-[1.7] text-[#EDE6D6] sm:text-center sm:text-[16.5px]">
+        {t.letterParagraphs.map((para, idx) => (
+          <motion.p
+            key={idx}
+            initial={{ opacity: 0, y: 8 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.25 + idx * 0.14, duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+            transition={{ delay: 0.22 + idx * 0.16, duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
           >
-            {wish}
-          </motion.li>
+            {para}
+          </motion.p>
         ))}
-      </ul>
+      </div>
 
+      {/* Handwritten ink sign-off */}
       <motion.div
-        className="mt-8 pt-6 border-t border-[#F5C76B]/22"
+        className="mt-8 border-t border-[#D9B878]/20 pt-6"
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
-        transition={{ delay: 1.15, duration: 0.5 }}
+        transition={{ delay: 0.8, duration: 0.5 }}
       >
-        <div className="inline-flex items-center gap-1.5 text-xs uppercase tracking-[0.18em] text-[#F5C76B]/80">
-          <Heart className="h-3.5 w-3.5 fill-[#F5C76B] text-[#F5C76B]" aria-hidden="true" />
-          <span>{t.cardFromLabel}</span>
-        </div>
+        <p className="font-display text-base italic text-[#C9C1B2]">{t.cardClosing}</p>
         <p
           id="card-sender-name"
-          className="mt-1.5 font-display text-2xl font-bold text-[#FFF3C9] break-words sm:text-3xl"
+          className="font-handwritten mt-1 text-4xl font-semibold leading-tight text-[#E8CE96] break-words sm:text-[2.6rem]"
         >
-          {senderName}
+          — {senderName}
         </p>
       </motion.div>
 
-      {showAction && onCelebrate && (
-        <motion.button
-          id="celebrate-continue-btn"
+      {/* Primary action stays right on the card (no modal box swap!) */}
+      <motion.div
+        className="mt-8 flex flex-col items-center gap-3"
+        initial={{ opacity: 0, y: 8 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ delay: 1.0, duration: 0.45 }}
+      >
+        <button
+          id="go-create-btn"
           type="button"
-          onClick={onCelebrate}
-          initial={{ opacity: 0, y: 10 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 1.35, duration: 0.4 }}
-          className="gold-btn mt-7 inline-flex w-full items-center justify-center gap-2 rounded-full px-6 py-3.5 text-sm font-bold tracking-wide transition cursor-pointer"
+          onClick={onPassAlong}
+          className="brass-btn inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-md px-6 py-3 text-sm font-semibold tracking-wide transition cursor-pointer"
         >
-          <Sparkles className="h-4 w-4" aria-hidden="true" />
-          <span>{t.continueBtn}</span>
-        </motion.button>
-      )}
+          <span>{t.celebrateBtn}</span>
+          <ArrowRight className="h-4 w-4" aria-hidden="true" />
+        </button>
+
+        {celebrated && (
+          <button
+            type="button"
+            onClick={onReplay}
+            className="inline-flex min-h-[38px] items-center gap-1.5 text-xs font-medium text-[#C9C1B2] transition hover:text-[#E3C485] cursor-pointer"
+          >
+            <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
+            <span>{t.replayBtn}</span>
+          </button>
+        )}
+      </motion.div>
     </motion.article>
   )
 }

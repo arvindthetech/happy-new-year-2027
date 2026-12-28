@@ -1,5 +1,4 @@
 import { Link } from 'react-router-dom'
-import { SITE_CONFIG } from '../config/site'
 import { useLanguage } from '../hooks/useLanguage'
 
 export function SiteFooter({ compact = false }: { compact?: boolean }) {
@@ -7,29 +6,30 @@ export function SiteFooter({ compact = false }: { compact?: boolean }) {
 
   return (
     <footer
-      className={`relative z-10 w-full max-w-2xl mx-auto px-4 text-center text-xs text-slate-400 ${
-        compact ? 'py-4' : 'pt-8 pb-6'
+      className={`relative z-10 mx-auto w-full max-w-2xl px-4 text-center text-xs text-[#A8A295] ${
+        compact ? 'py-5' : 'pt-8 pb-7'
       }`}
     >
-      <nav aria-label="Footer" className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2">
-        <Link to="/about" className="transition hover:text-[#F5C76B]">
+      <p className="font-display text-sm italic tracking-wide text-[#D9B878]/85 sm:text-base">
+        {t.footerQuote}
+      </p>
+      <nav
+        aria-label="Footer"
+        className="mt-3 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-xs text-[#9C968B]"
+      >
+        <Link to="/about" className="transition hover:text-[#F5EFE2]">
           {t.navAbout}
         </Link>
-        <Link to="/privacy" className="transition hover:text-[#F5C76B]">
+        <Link to="/privacy" className="transition hover:text-[#F5EFE2]">
           {t.navPrivacy}
         </Link>
-        <Link to="/terms" className="transition hover:text-[#F5C76B]">
+        <Link to="/terms" className="transition hover:text-[#F5EFE2]">
           {t.navTerms}
         </Link>
-        <Link to="/contact" className="transition hover:text-[#F5C76B]">
+        <Link to="/contact" className="transition hover:text-[#F5EFE2]">
           {t.navContact}
         </Link>
       </nav>
-      {!compact && (
-        <p className="mt-3 text-[11px] text-slate-500">
-          {SITE_CONFIG.brandName} · {t.footerTagline}
-        </p>
-      )}
     </footer>
   )
 }
