@@ -1,0 +1,184 @@
+@import "tailwindcss";
+
+@theme {
+  --color-midnight: #050816;
+  --color-midnight-soft: #0b1128;
+  --color-royal-blue: #1e3a8a;
+  --color-aurora-purple: #5b21b6;
+  --color-gold-light: #fff3c9;
+  --color-gold: #f5c76b;
+  --color-gold-deep: #c98f2d;
+  --color-whatsapp: #25d366;
+  --color-whatsapp-dark: #16a34a;
+
+  --font-display: "Cinzel", "Noto Sans Devanagari", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", "Noto Sans Devanagari", system-ui, -apple-system, sans-serif;
+}
+
+@layer base {
+  html {
+    background-color: #050816;
+    color: #f8fafc;
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100dvh;
+    background-color: #050816;
+    color: #f8fafc;
+    overflow-x: hidden;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  button,
+  a {
+    touch-action: manipulation;
+  }
+
+  :focus-visible {
+    outline: 2px solid #f5c76b;
+    outline-offset: 3px;
+  }
+}
+
+/* Midnight Aurora backdrop */
+.aurora-layer {
+  position: fixed;
+  inset: -15%;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.72;
+  background:
+    radial-gradient(ellipse 55% 42% at 22% 18%, rgba(30, 58, 138, 0.62) 0%, transparent 65%),
+    radial-gradient(ellipse 50% 44% at 78% 24%, rgba(91, 33, 182, 0.45) 0%, transparent 66%),
+    radial-gradient(ellipse 46% 36% at 52% 82%, rgba(201, 143, 45, 0.22) 0%, transparent 68%);
+  animation: auroraDrift 18s ease-in-out infinite alternate;
+  will-change: transform, opacity;
+}
+
+.aurora-layer-secondary {
+  position: fixed;
+  inset: -10%;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.42;
+  background:
+    radial-gradient(ellipse 42% 32% at 68% 60%, rgba(56, 189, 248, 0.24) 0%, transparent 68%),
+    radial-gradient(ellipse 38% 30% at 24% 68%, rgba(124, 58, 237, 0.26) 0%, transparent 70%);
+  animation: auroraDriftReverse 24s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+@keyframes auroraDrift {
+  0% {
+    transform: translate3d(-2%, -1%, 0) scale(1);
+    opacity: 0.65;
+  }
+  50% {
+    transform: translate3d(2%, 2%, 0) scale(1.06);
+    opacity: 0.82;
+  }
+  100% {
+    transform: translate3d(-1%, 3%, 0) scale(1.02);
+    opacity: 0.7;
+  }
+}
+
+@keyframes auroraDriftReverse {
+  0% {
+    transform: translate3d(2%, 1%, 0) scale(1.02);
+  }
+  100% {
+    transform: translate3d(-3%, -2%, 0) scale(1.08);
+  }
+}
+
+/* Luxury glassmorphism card surface */
+.glass-panel {
+  background: linear-gradient(
+    145deg,
+    rgba(19, 27, 58, 0.72) 0%,
+    rgba(9, 14, 34, 0.84) 100%
+  );
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(255, 243, 201, 0.16);
+  box-shadow:
+    0 24px 60px rgba(0, 0, 0, 0.55),
+    inset 0 1px 0 rgba(255, 255, 255, 0.14);
+}
+
+.glass-pill {
+  background: rgba(15, 23, 52, 0.64);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+/* Subtle gold shimmer button */
+.gold-btn {
+  background: linear-gradient(135deg, #fff1be 0%, #f5c76b 48%, #d49633 100%);
+  color: #140f05;
+  box-shadow:
+    0 12px 32px rgba(245, 199, 107, 0.34),
+    inset 0 1px 0 rgba(255, 255, 255, 0.65);
+}
+
+.gold-btn:hover {
+  filter: brightness(1.05);
+}
+
+.gold-btn:active {
+  transform: scale(0.98);
+}
+
+/* Envelope flap perspective helper */
+.envelope-stage {
+  perspective: 1100px;
+}
+
+.envelope-flap {
+  transform-origin: top center;
+  transform-style: preserve-3d;
+}
+
+/* Gold text surface for ceremonial headline */
+.gold-foil-text {
+  background: linear-gradient(180deg, #fff8dc 0%, #f5c76b 58%, #c98f2d 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Heart pulse glow ring */
+@keyframes pulseRing {
+  0% {
+    transform: scale(0.95);
+    opacity: 0.72;
+  }
+  70% {
+    transform: scale(1.38);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.38);
+    opacity: 0;
+  }
+}
+
+.heart-pulse-ring {
+  animation: pulseRing 2.2s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+/* Reduced motion safety */
+@media (prefers-reduced-motion: reduce) {
+  .aurora-layer,
+  .aurora-layer-secondary,
+  .heart-pulse-ring {
+    animation: none !important;
+  }
+}
