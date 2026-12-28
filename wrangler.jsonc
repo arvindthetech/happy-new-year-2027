@@ -3,6 +3,14 @@
   "name": "happy-new-year-2027",
   "main": "./worker/index.ts",
   "compatibility_date": "2026-12-27",
+  "keep_vars": true,
+  "vars": {
+    "VITE_ADSTERRA_BANNER_KEY": "afc617c57937ba48974b5eb0ad797fc5",
+    "VITE_ADSTERRA_BANNER_SCRIPT_URL": "https://bauval.org/22/afc617c57937ba48974b5eb0ad797fc5",
+    "VITE_ADSTERRA_NATIVE_CONTAINER_ID": "container-6842ec2109b8ae1e62870b39574e2f57",
+    "VITE_ADSTERRA_NATIVE_SCRIPT_URL": "https://bauval.org/21/6842ec2109b8ae1e62870b39574e2f57",
+    "VITE_ENABLE_ADS": "true"
+  },
   "assets": {
     "directory": "./dist",
     "binding": "ASSETS",
