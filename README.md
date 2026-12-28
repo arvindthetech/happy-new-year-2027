@@ -7,7 +7,7 @@ A fast, mobile-first, viral **Happy New Year 2027** personalized greeting web ap
 ## Features
 
 - **Zero backend / zero login:** Sender names travel safely inside URL query parameters (`?from=Arvind`).
-- **Dynamic WhatsApp previews at the edge:** Cloudflare Pages middleware (`functions/_middleware.ts`) injects personalized `og:title` and `og:description` tags before WhatsApp crawls the link.
+- **Dynamic WhatsApp previews at the edge:** Cloudflare Worker (`worker/index.ts` + `wrangler.jsonc`) injects personalized `og:title` and `og:description` tags before WhatsApp crawls the link, while static assets remain CDN-direct with zero Worker invocations.
 - **Midnight Aurora Gold UI:** Glassmorphism, flowing aurora sky, adaptive 60fps canvas snow + distant fireworks, and `prefers-reduced-motion` support.
 - **Bilingual (`EN | हिंदी`):** One-tap switcher with automatic Hindi browser detection and crisp `Noto Sans Devanagari` typography.
 - **0 KB festive audio:** Synthesized Web Audio API chimes triggered only on user gesture.
@@ -33,21 +33,22 @@ npx vitest run
 npm run build
 ```
 
-## Free Deployment (Recommended: Cloudflare Pages)
+## Free Deployment (Cloudflare Workers with Static Assets)
 
-1. Connect this GitHub repository (`arvindthetech/happy-new-year-2027`) in **Cloudflare Pages**.
+1. Connect this GitHub repository (`arvindthetech/happy-new-year-2027`) in **Cloudflare Workers & Pages**.
 2. Build command: `npm run build`
-3. Build output directory: `dist`
-4. Set environment variables from `.env.example` (e.g., `VITE_SITE_URL`, `VITE_CONTACT_EMAIL`, `VITE_GA_MEASUREMENT_ID`).
-5. `functions/_middleware.ts` is detected automatically for dynamic personalized WhatsApp OG previews.
+3. Deploy command: `npx wrangler deploy`
+4. Preview command: `npx wrangler preview`
+5. Set environment variable `NODE_VERSION=22` (plus optional variables from `.env.example`).
+6. `wrangler.jsonc` and `worker/index.ts` handle SPA routing and dynamic personalized WhatsApp OG previews automatically.
 
-Vercel (`vercel.json`) and Netlify (`public/_redirects`) are also ready out of the box.
+Vercel (`vercel.json`) is also supported out of the box.
 
 ## Folder Structure
 
 ```text
-functions/          # Cloudflare Pages Edge Middleware (dynamic OG tags)
-public/             # Optimized OG image (89KB), icons, manifest, sitemap, headers
+worker/             # Cloudflare Worker (dynamic OG tags & security headers)
+public/             # Optimized OG image (89KB), icons, manifest, sitemap, _headers
 src/
   components/       # NightSkyCanvas, EnvelopeCard, GreetingCard, AdSlots, TopBar
   config/           # Site config, env flags, and curated fallback items
