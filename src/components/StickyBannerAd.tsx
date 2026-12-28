@@ -1,9 +1,8 @@
 import { X } from 'lucide-react'
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useState } from 'react'
 import { SITE_CONFIG } from '../config/site'
 import { useLanguage } from '../hooks/useLanguage'
 import { trackEvent } from '../utils/analytics'
-import { SandboxedAdFrame } from './SandboxedAdFrame'
 
 interface StickyBannerAdProps {
   placement: string
@@ -13,47 +12,13 @@ interface StickyBannerAdProps {
   hideOnKeyboard?: boolean
 }
 
-function buildBannerSrcDoc(key: string, scriptUrl: string, width: number, height: number): string {
-  const safeKey = JSON.stringify(key)
-  const safeSrc = JSON.stringify(scriptUrl)
-  return `<!doctype html>
-<html>
-  <head>
-    <meta charset="utf-8" />
-    <meta name="referrer" content="origin" />
-    <style>
-      html, body {
-        margin: 0;
-        padding: 0;
-        width: 100%;
-        height: 100%;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        background: transparent;
-        overflow: hidden;
-      }
-    </style>
-  </head>
-  <body>
-    <script type="text/javascript">
-      window.atOptions = {
-        'key': ${safeKey},
-        'format': 'iframe',
-        'height': ${height},
-        'width': ${width},
-        'params': {}
-      };
-    </script>
-    <script type="text/javascript" src=${safeSrc}></script>
-  </body>
-</html>`
-}
-
 /**
- * Sandboxed 320x50 bottom banner ad slot.
+ * Adsterra 320x50 banner served from our real same-origin /ad-banner.html document
+ * so synchronous document.write(), atOptions, Referer domain checks, and cookies
+ * all work cleanly (opaque srcdoc sandboxes cause 0 impressions).
+ *
  * Never shown on `/` (landing page), `/privacy`, `/terms`, or `404`.
- * Collapses cleanly to null when VITE_ENABLE_ADS=false and previewMode is off.
+ * Keeps the iframe mounted while hiding with CSS when the mobile keyboard opens.
  */
 export function StickyBannerAd({
   placement,
@@ -69,11 +34,6 @@ export function StickyBannerAd({
 
   const hasLiveConfig = enabled && Boolean(bannerKey) && Boolean(bannerScriptUrl)
   const showPreview = !hasLiveConfig && previewMode
-
-  const srcDoc = useMemo(() => {
-    if (!hasLiveConfig) return ''
-    return buildBannerSrcDoc(bannerKey, bannerScriptUrl, bannerWidth, bannerHeight)
-  }, [hasLiveConfig, bannerKey, bannerScriptUrl, bannerWidth, bannerHeight])
 
   // Auto-hide sticky banner on small phones when virtual keyboard pops up
   useEffect(() => {
@@ -119,13 +79,15 @@ export function StickyBannerAd({
     }
   }, [hasLiveConfig, dismissed, placement])
 
-  if (dismissed || keyboardOpen || (!hasLiveConfig && !showPreview)) {
+  if (dismissed || (!hasLiveConfig && !showPreview)) {
     return null
   }
 
   const wrapperClasses =
     variant === 'sticky'
-      ? 'fixed bottom-0 inset-x-0 z-30 border-t border-white/10 bg-[#060b1d]/94 backdrop-blur-md px-2 pt-1.5 pb-[max(0.4rem,env(safe-area-inset-bottom))]'
+      ? `fixed bottom-0 inset-x-0 z-30 border-t border-white/10 bg-[#060b1d]/94 backdrop-blur-md px-2 pt-1.5 pb-[max(0.4rem,env(safe-area-inset-bottom))] transition-opacity duration-200 ${
+          keyboardOpen ? 'opacity-0 pointer-events-none' : 'opacity-100'
+        }`
       : 'relative z-10 mx-auto mt-6 w-full max-w-md rounded-2xl border border-white/10 bg-[#060b1d]/72 p-3 text-center'
 
   return (
@@ -148,11 +110,21 @@ export function StickyBannerAd({
         </div>
 
         {hasLiveConfig ? (
-          <SandboxedAdFrame
+          <iframe
             title={t.shareBannerNote}
+            src="/ad-banner.html"
             width={bannerWidth}
             height={bannerHeight}
-            srcDoc={srcDoc}
+            style={{
+              width: `${bannerWidth}px`,
+              height: `${bannerHeight}px`,
+              maxWidth: '100%',
+            }}
+            sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox"
+            referrerPolicy="origin"
+            loading="eager"
+            scrolling="no"
+            className="block mx-auto overflow-hidden border-0 bg-transparent"
           />
         ) : (
           <div

@@ -1,11 +1,12 @@
 /**
  * Cloudflare Worker entry for WishGlow — Happy New Year 2027.
- * Runs ONLY on HTML routes (/, /open, /create, /share, /about, /contact) via run_worker_first
+ * Runs ONLY on HTML routes (/, /open, /create, /share, /about, /contact, /ad-banner.html)
  * so static assets stay 100% CDN-direct with zero Worker invocations.
  *
  * Responsibilities:
- * 1. Dynamically inject personalized Open Graph & Twitter tags for WhatsApp previews.
- * 2. Inject allow-listed public runtime env vars (window.__WISHGLOW_ENV__) so Cloudflare
+ * 1. Serve /ad-banner.html with Adsterra's exact synchronous banner snippet on the real origin.
+ * 2. Dynamically inject personalized Open Graph & Twitter tags for WhatsApp previews.
+ * 3. Inject allow-listed public runtime env vars (window.__WISHGLOW_ENV__) so Cloudflare
  *    Worker "Variables and Secrets" work instantly with zero rebuild needed.
  */
 
@@ -84,6 +85,16 @@ function cleanName(raw: string | null): string {
   return Array.from(stripped).slice(0, 30).join('').trim()
 }
 
+function isValidHttpsUrl(value: string | undefined): string {
+  if (!value) return ''
+  try {
+    const parsed = new URL(value.trim())
+    return parsed.protocol === 'https:' ? parsed.toString() : ''
+  } catch {
+    return ''
+  }
+}
+
 function collectPublicEnv(env: Env): Record<string, string> {
   const result: Record<string, string> = {}
   for (const key of PUBLIC_ENV_KEYS) {
@@ -95,9 +106,82 @@ function collectPublicEnv(env: Env): Record<string, string> {
   return result
 }
 
+function renderBannerDocument(env: Env): Response {
+  const enabled = env.VITE_ENABLE_ADS === 'true'
+  const key = (env.VITE_ADSTERRA_BANNER_KEY?.trim() || '').replace(/[^a-zA-Z0-9_-]/g, '')
+  const scriptUrl = isValidHttpsUrl(env.VITE_ADSTERRA_BANNER_SCRIPT_URL)
+  const width = Number(env.VITE_ADSTERRA_BANNER_WIDTH) || 320
+  const height = Number(env.VITE_ADSTERRA_BANNER_HEIGHT) || 50
+
+  if (!enabled || !key || !scriptUrl) {
+    return new Response('<!doctype html><html><body style="margin:0;background:transparent"></body></html>', {
+      status: 200,
+      headers: {
+        'content-type': 'text/html; charset=UTF-8',
+        'cache-control': 'no-store',
+        'x-frame-options': 'SAMEORIGIN',
+        'x-content-type-options': 'nosniff',
+      },
+    })
+  }
+
+  const safeKey = JSON.stringify(key)
+  const safeSrc = escapeHtml(scriptUrl)
+  const html = `<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="referrer" content="origin" />
+    <style>
+      html, body {
+        margin: 0;
+        padding: 0;
+        width: 100%;
+        height: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: transparent;
+        overflow: hidden;
+      }
+    </style>
+  </head>
+  <body>
+    <script>
+      atOptions = {
+        'key' : ${safeKey},
+        'format' : 'iframe',
+        'height' : ${height},
+        'width' : ${width},
+        'params' : {}
+      };
+    </script>
+    <script data-cfasync="false" src="${safeSrc}"></script>
+  </body>
+</html>`
+
+  return new Response(html, {
+    status: 200,
+    headers: {
+      'content-type': 'text/html; charset=UTF-8',
+      'cache-control': 'no-store',
+      'x-frame-options': 'SAMEORIGIN',
+      'x-content-type-options': 'nosniff',
+      'referrer-policy': 'origin',
+    },
+  })
+}
+
 export default {
   async fetch(request: Request, env: Env): Promise<Response> {
     const url = new URL(request.url)
+
+    // Real same-origin document for Adsterra synchronous 320x50 banner snippet
+    if (url.pathname === '/ad-banner.html') {
+      return renderBannerDocument(env)
+    }
+
     const response = await env.ASSETS.fetch(request)
 
     const contentType = response.headers.get('content-type') || ''
