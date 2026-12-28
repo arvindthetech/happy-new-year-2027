@@ -11,7 +11,7 @@ function buildNativeSrcDoc(containerId: string, scriptUrl: string): string {
 <html>
   <head>
     <meta charset="utf-8" />
-    <meta name="referrer" content="no-referrer" />
+    <meta name="referrer" content="origin" />
     <style>
       html, body {
         margin: 0;
@@ -27,7 +27,7 @@ function buildNativeSrcDoc(containerId: string, scriptUrl: string): string {
   </head>
   <body>
     <div id=${safeId}></div>
-    <script async="async" data-cfasync="false" src=${safeSrc}></script>
+    <script type="text/javascript" async="async" data-cfasync="false" src=${safeSrc}></script>
   </body>
 </html>`
 }

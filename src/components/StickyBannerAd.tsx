@@ -20,7 +20,7 @@ function buildBannerSrcDoc(key: string, scriptUrl: string, width: number, height
 <html>
   <head>
     <meta charset="utf-8" />
-    <meta name="referrer" content="no-referrer" />
+    <meta name="referrer" content="origin" />
     <style>
       html, body {
         margin: 0;
@@ -36,8 +36,8 @@ function buildBannerSrcDoc(key: string, scriptUrl: string, width: number, height
     </style>
   </head>
   <body>
-    <script>
-      atOptions = {
+    <script type="text/javascript">
+      window.atOptions = {
         'key': ${safeKey},
         'format': 'iframe',
         'height': ${height},
@@ -45,7 +45,7 @@ function buildBannerSrcDoc(key: string, scriptUrl: string, width: number, height
         'params': {}
       };
     </script>
-    <script src=${safeSrc}></script>
+    <script type="text/javascript" src=${safeSrc}></script>
   </body>
 </html>`
 }

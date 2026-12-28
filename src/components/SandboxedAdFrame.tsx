@@ -9,9 +9,12 @@ interface SandboxedAdFrameProps {
 
 /**
  * Security boundary for third-party fast-approval ad scripts (e.g. Adsterra).
+ * Uses referrerPolicy="origin" so Adsterra can verify our approved domain while
+ * stripping query params (like ?from=SenderName) for visitor privacy.
+ *
  * Intentionally OMITS:
- *  - allow-same-origin (cannot read cookies, localStorage, or app DOM)
- *  - allow-top-navigation / allow-top-navigation-by-user-activation (cannot hijack/redirect main tab)
+ *  - allow-same-origin (keeps iframe isolated in a separate origin; prevents sandbox escape)
+ *  - allow-top-navigation / allow-top-navigation-by-user-activation (blocks tab hijack redirects)
  *  - allow-downloads (blocks silent/forced APK or "phone virus" file downloads)
  *  - allow-modals / allow-pointer-lock (blocks fake system alert/virus popups)
  */
@@ -34,10 +37,12 @@ export function SandboxedAdFrame({
     <iframe
       title={title}
       srcDoc={srcDoc}
+      width={typeof width === 'number' ? width : undefined}
+      height={height}
       style={safeStyle}
       sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox"
-      referrerPolicy="no-referrer"
-      loading="lazy"
+      referrerPolicy="origin"
+      loading="eager"
       scrolling="no"
       className="block mx-auto overflow-hidden border-0 bg-transparent"
     />
