@@ -155,7 +155,8 @@ export async function generateGreetingCardBlob(payload: CardPayload): Promise<Bl
   // Receiver salutation
   ctx.fillStyle = style.accentColor
   ctx.font = '600 34px "Noto Sans Devanagari", "Hind", sans-serif'
-  const receiverLines = wrapTextLines(ctx, `प्रिय ${receiver},`, W - 260)
+  const salutation = payload.to?.trim() ? `प्रिय ${receiver},` : `${receiver},`
+  const receiverLines = wrapTextLines(ctx, salutation, W - 260)
   let y = 478
   for (const line of receiverLines.slice(0, 2)) {
     ctx.fillText(line, W / 2, y)

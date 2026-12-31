@@ -62,7 +62,7 @@ export function GreetingCard({ payload, compact = false }: GreetingCardProps) {
           className={`font-semibold leading-relaxed ${compact ? 'text-base' : 'text-lg'}`}
           style={{ color: style.accentColor }}
         >
-          {t.receiverPrefix} {receiver},
+          {payload.to?.trim() ? `${t.receiverPrefix} ${receiver},` : `${receiver},`}
         </p>
 
         {/* Heartfelt Hindi Greeting Message */}
