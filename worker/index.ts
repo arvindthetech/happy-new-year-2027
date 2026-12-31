@@ -191,7 +191,7 @@ export default {
 
     const sender = cleanName(url.searchParams.get('from') || url.searchParams.get('name'))
     const origin = url.origin
-    const ogImage = `${origin}/og-preview.jpg`
+    const ogImage = `${origin}/og-preview-2027.jpg`
 
     const title = sender
       ? `${sender} ने आपको नव वर्ष 2027 की हार्दिक शुभकामनाएँ भेजी हैं`
