@@ -23,21 +23,21 @@ export class ErrorBoundary extends Component<Props, State> {
   public render(): ReactNode {
     if (this.state.hasError) {
       return (
-        <main className="min-h-dvh bg-[#0c1119] text-[#f5efe2] flex items-center justify-center p-6 text-center">
-          <div className="stationery-card max-w-sm rounded-xl p-8">
-            <p className="font-display text-sm tracking-[0.22em] text-[#D9B878]">01 · 01 · 2027</p>
-            <h1 className="font-display mt-3 text-2xl font-semibold text-[#F5EFE2]">
-              Something didn&apos;t load properly
+        <main className="min-h-dvh bg-[#fff8ee] text-[#2d1517] flex items-center justify-center p-6 text-center">
+          <div className="festive-card max-w-sm rounded-2xl p-8">
+            <p className="text-2xl font-bold text-[#C62828]">नव वर्ष 2027</p>
+            <h1 className="mt-3 text-lg font-bold text-[#6D131B]">
+              पेज लोड होने में समस्या आई
             </h1>
-            <p className="mt-2 text-sm text-[#C9C1B2]">
-              Please reload this page to open the New Year 2027 card.
+            <p className="mt-2 text-sm text-[#6B4B4E]">
+              कृपया पेज को दोबारा लोड करें।
             </p>
             <button
               type="button"
               onClick={() => window.location.assign('/')}
-              className="brass-btn mt-6 min-h-[46px] w-full rounded-md px-5 py-2.5 text-sm font-semibold cursor-pointer"
+              className="festive-btn mt-6 min-h-[48px] w-full rounded-full px-5 py-2.5 text-base font-bold cursor-pointer"
             >
-              Return to card
+              मुख्य पेज पर जाएँ
             </button>
           </div>
         </main>

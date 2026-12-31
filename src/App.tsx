@@ -26,8 +26,8 @@ function ScrollToTop() {
 
 function PageFallback() {
   return (
-    <div className="relative z-10 flex min-h-dvh items-center justify-center text-sm text-[#D9B878]/85">
-      Loading…
+    <div className="relative z-10 flex min-h-dvh items-center justify-center text-base font-semibold text-[#8E161A]">
+      लोड हो रहा है…
     </div>
   )
 }

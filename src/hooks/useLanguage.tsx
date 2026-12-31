@@ -5,18 +5,18 @@ import type { Translations } from '../i18n/translations'
 import type { Language } from '../types/app'
 import { trackEvent } from '../utils/analytics'
 
-const STORAGE_KEY = 'wishglow_lang'
+const STORAGE_KEY = 'ny2027_lang'
 
 function detectInitialLanguage(): Language {
-  if (typeof window === 'undefined') return 'en'
+  if (typeof window === 'undefined') return 'hi'
   try {
     const saved = window.localStorage.getItem(STORAGE_KEY)
-    if (saved === 'en' || saved === 'hi') return saved
+    if (saved === 'hi' || saved === 'en') return saved
   } catch {
     // Ignore storage access errors in private WebViews
   }
-  const navLang = (navigator.language || '').toLowerCase()
-  return navLang.startsWith('hi') ? 'hi' : 'en'
+  // Hindi-first default for all new visitors
+  return 'hi'
 }
 
 interface LanguageContextValue {
@@ -47,7 +47,7 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
 
   const toggleLang = useCallback(() => {
     setLangState((prev) => {
-      const next = prev === 'en' ? 'hi' : 'en'
+      const next = prev === 'hi' ? 'en' : 'hi'
       trackEvent('lang_toggle', { language: next })
       return next
     })

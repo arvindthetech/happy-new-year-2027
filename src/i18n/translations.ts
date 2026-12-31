@@ -1,191 +1,174 @@
 import type { Language } from '../types/app'
 
 export interface Translations {
-  dateStamp: string
-  footerQuote: string
-  countdownLabel: string
-  newYearHere: string
-  days: string
-  hours: string
-  mins: string
-  secs: string
+  siteBadge: string
+  footerBlessing: string
+  switchLangLabel: string
   soundOn: string
   soundOff: string
   heroTitle: string
-  heroYear: string
-  heroSubtitleGeneric: string
-  heroSubtitlePersonalized: (name: string) => string
+  heroDescription: string
+  heroPrimaryBtn: string
+  heroFreeNote: string
+  sharedHeroSubtitle: (name: string) => string
   tapToOpen: string
-  noAdsPromise: string
   envelopeHint: string
-  cardEyebrow: string
   cardHeading: string
-  letterParagraphs: string[]
-  cardClosing: string
-  cardFromLabel: string
+  defaultReceiver: string
+  receiverPrefix: string
   defaultSender: string
-  celebrateBtn: string
-  celebrationNote: string
-  replayBtn: string
-  nowYourTurnTitle: string
-  nowYourTurnSubtitle: string
-  createBtn: string
-  inputLabel: string
-  inputPlaceholder: string
-  signaturePreviewLabel: string
-  generateBtn: string
-  nameRequiredError: string
-  nameInvalidError: string
-  linkPreviewLabel: string
-  shareBannerNote: string
-  shareThankYou: string
-  shareTitle: string
-  shareSubtitle: string
+  senderClosing: string
+  watermarkLine: string
+  downloadBtn: string
+  downloadingBtn: string
+  downloadedToast: string
   whatsappBtn: string
   copyLinkBtn: string
   copiedBtn: string
-  nativeShareBtn: string
+  createOwnBtn: string
+  replayBtn: string
+  createPageTitle: string
+  createPageSubtitle: string
+  yourNameLabel: string
+  yourNamePlaceholder: string
+  receiverNameLabel: string
+  receiverNamePlaceholder: string
+  chooseStyleLabel: string
+  messageLabel: string
+  shuffleWishBtn: string
+  customMessageHint: string
+  generateBtn: string
+  nameRequiredError: string
+  nameInvalidError: string
+  livePreviewLabel: string
+  sharePageTitle: string
+  sharePageSubtitle: string
   shareAgainBtn: string
-  previewGreetingBtn: string
-  editNameBtn: string
-  whatsappPreviewHint: string
-  whatsappBubbleCaption: (sender: string) => string
+  previewCardBtn: string
+  editCardBtn: string
+  adLabel: string
+  dismissBanner: string
   whatsappMessage: (sender: string, url: string) => string
   navAbout: string
   navPrivacy: string
   navTerms: string
   navContact: string
   backHome: string
-  dismissBanner: string
 }
 
 export const TRANSLATIONS: Record<Language, Translations> = {
-  en: {
-    dateStamp: '01 · 01 · 2027',
-    footerQuote: '“Here’s to simpler days and warmer company.”',
-    countdownLabel: 'Until 2027',
-    newYearHere: 'Welcome, 2027',
-    days: 'd',
-    hours: 'h',
-    mins: 'm',
-    secs: 's',
-    soundOn: 'Sound on',
-    soundOff: 'Sound off',
-    heroTitle: 'Happy New Year',
-    heroYear: '2027',
-    heroSubtitleGeneric: 'Someone sent you a quiet New Year card.',
-    heroSubtitlePersonalized: (name: string) => `${name} sent you a New Year card.`,
-    tapToOpen: 'Tap the wax seal to open',
-    noAdsPromise: 'No sign-up needed · takes 10 seconds',
-    envelopeHint: 'Opening your note…',
-    cardEyebrow: 'January 1, 2027',
-    cardHeading: 'Happy New Year',
-    letterParagraphs: [
-      'Wishing you quiet mornings, honest laughter, and good health for the people you love most.',
-      'May the coming year bring small unexpected reasons to smile — and the peace to actually enjoy them.',
-      'Whatever 2027 holds, I hope it treats you gently.',
-    ],
-    cardClosing: 'Warmly,',
-    cardFromLabel: 'From',
-    defaultSender: 'A dear friend',
-    celebrateBtn: 'Send your own card',
-    celebrationNote: 'Wishing you a steady, joyful 2027.',
-    replayBtn: 'Replay confetti',
-    nowYourTurnTitle: 'Pass it along',
-    nowYourTurnSubtitle: 'Write your name below to sign your own New Year card.',
-    createBtn: 'Write my name',
-    inputLabel: 'Your name',
-    inputPlaceholder: 'Type your name (English or हिंदी)',
-    signaturePreviewLabel: 'Preview on card',
-    generateBtn: 'Create my card link',
-    nameRequiredError: 'Please write your name first.',
-    nameInvalidError: 'Please use a simple, friendly name.',
-    linkPreviewLabel: 'Your link',
-    shareBannerNote: 'Advertisement',
-    shareThankYou: 'Signed & ready to send',
-    shareTitle: 'Your card is ready',
-    shareSubtitle: 'Share it on WhatsApp with family and close friends.',
-    whatsappBtn: 'Share on WhatsApp',
-    copyLinkBtn: 'Copy link',
-    copiedBtn: 'Link copied',
-    nativeShareBtn: 'More apps',
-    shareAgainBtn: 'Send again',
-    previewGreetingBtn: 'Preview my card',
-    editNameBtn: 'Edit name',
-    whatsappPreviewHint: 'How it looks on WhatsApp',
-    whatsappBubbleCaption: (sender: string) =>
-      `${sender} sent you a New Year 2027 card. Tap the seal to read it.`,
+  hi: {
+    siteBadge: 'शुभ नव वर्ष 2027',
+    footerBlessing: 'ईश्वर करे नया वर्ष आपके जीवन में सुख, शांति और समृद्धि लेकर आए।',
+    switchLangLabel: 'English',
+    soundOn: 'ध्वनि चालू करें',
+    soundOff: 'ध्वनि बंद करें',
+    heroTitle: 'नव वर्ष 2027 की हार्दिक शुभकामनाएँ',
+    heroDescription:
+      'अपना नाम और सुंदर शुभकामना संदेश जोड़कर कुछ ही सेकंड में शानदार ग्रीटिंग कार्ड बनाइए।',
+    heroPrimaryBtn: 'शुभकामना बनाइए',
+    heroFreeNote: 'बिल्कुल मुफ्त • कोई लॉगिन नहीं • तुरंत WhatsApp पर भेजें',
+    sharedHeroSubtitle: (name: string) => `${name} ने आपके लिए नव वर्ष 2027 का शुभकामना कार्ड भेजा है।`,
+    tapToOpen: 'खोलने के लिए यहाँ दबाएँ',
+    envelopeHint: 'आपका शुभकामना कार्ड खुल रहा है…',
+    cardHeading: 'नव वर्ष 2027 की हार्दिक शुभकामनाएँ',
+    defaultReceiver: 'आपको एवं आपके पूरे परिवार को',
+    receiverPrefix: 'प्रिय',
+    defaultSender: 'शुभचिंतक',
+    senderClosing: 'शुभकामनाओं सहित,',
+    watermarkLine: 'यह शुभकामना कार्ड यहाँ बनाइए',
+    downloadBtn: 'डाउनलोड करें',
+    downloadingBtn: 'कार्ड तैयार हो रहा है…',
+    downloadedToast: 'कार्ड डाउनलोड हो गया!',
+    whatsappBtn: 'WhatsApp पर भेजें',
+    copyLinkBtn: 'लिंक कॉपी करें',
+    copiedBtn: 'लिंक कॉपी हो गया!',
+    createOwnBtn: 'अपना कार्ड बनाएँ',
+    replayBtn: 'फिर से शुभकामना',
+    createPageTitle: 'अपना शुभकामना कार्ड बनाएँ',
+    createPageSubtitle: 'केवल अपना नाम लिखें, डिज़ाइन और संदेश चुनें — बस हो गया।',
+    yourNameLabel: 'आपका नाम',
+    yourNamePlaceholder: 'जैसे: रमेश शर्मा, प्रिया, अरविंद',
+    receiverNameLabel: 'जिनके लिए शुभकामना (ऐच्छिक)',
+    receiverNamePlaceholder: 'जैसे: वर्मा परिवार, माँ-पापा, अमित जी',
+    chooseStyleLabel: 'डिज़ाइन चुनें',
+    messageLabel: 'शुभकामना संदेश',
+    shuffleWishBtn: 'दूसरा संदेश चुनें',
+    customMessageHint: 'आप चाहें तो संदेश में बदलाव भी कर सकते हैं।',
+    generateBtn: 'शुभकामना बनाएँ',
+    nameRequiredError: 'कृपया पहले अपना नाम लिखें।',
+    nameInvalidError: 'कृपया एक सही और शालीन नाम लिखें।',
+    livePreviewLabel: 'आपका कार्ड ऐसा दिखेगा',
+    sharePageTitle: 'आपका शुभकामना कार्ड तैयार है!',
+    sharePageSubtitle: 'अब एक क्लिक में परिवार और दोस्तों को WhatsApp पर भेजें या डाउनलोड करें।',
+    shareAgainBtn: 'फिर से भेजें',
+    previewCardBtn: 'पूरा कार्ड देखें',
+    editCardBtn: 'नाम या संदेश बदलें',
+    adLabel: 'विज्ञापन',
+    dismissBanner: 'बैनर हटाएँ',
     whatsappMessage: (sender: string, url: string) =>
-      `${sender} sent you a Happy New Year 2027 card.\n\nTap the seal to open:\n${url}`,
+      `🎉 *${sender}* ने आपको *नव वर्ष 2027 की हार्दिक शुभकामनाएँ* भेजी हैं! 🌸\n\nयह सुंदर शुभकामना कार्ड खोलने के लिए नीचे क्लिक करें 👇\n${url}`,
+    navAbout: 'हमारे बारे में',
+    navPrivacy: 'गोपनीयता नीति',
+    navTerms: 'नियम एवं शर्तें',
+    navContact: 'संपर्क करें',
+    backHome: 'मुख्य पेज पर जाएँ',
+  },
+  en: {
+    siteBadge: 'Happy New Year 2027',
+    footerBlessing: 'May the coming year bring peace, good health, and happiness to your home.',
+    switchLangLabel: 'हिंदी',
+    soundOn: 'Turn sound on',
+    soundOff: 'Turn sound off',
+    heroTitle: 'नव वर्ष 2027 की हार्दिक शुभकामनाएँ',
+    heroDescription:
+      'Create a warm Hindi New Year 2027 greeting card with your name in seconds and share on WhatsApp.',
+    heroPrimaryBtn: 'Create Greeting',
+    heroFreeNote: '100% Free • No Login • Instant WhatsApp Share',
+    sharedHeroSubtitle: (name: string) => `${name} has sent you a New Year 2027 greeting card.`,
+    tapToOpen: 'Tap to Open',
+    envelopeHint: 'Opening your greeting card…',
+    cardHeading: 'नव वर्ष 2027 की हार्दिक शुभकामनाएँ',
+    defaultReceiver: 'आपको एवं आपके पूरे परिवार को',
+    receiverPrefix: 'प्रिय',
+    defaultSender: 'Well-wisher',
+    senderClosing: 'With warm wishes,',
+    watermarkLine: 'यह शुभकामना कार्ड यहाँ बनाइए',
+    downloadBtn: 'Download Card',
+    downloadingBtn: 'Preparing card…',
+    downloadedToast: 'Card downloaded!',
+    whatsappBtn: 'Send on WhatsApp',
+    copyLinkBtn: 'Copy Link',
+    copiedBtn: 'Link Copied!',
+    createOwnBtn: 'Create Your Card',
+    replayBtn: 'Replay celebration',
+    createPageTitle: 'Create Your Greeting Card',
+    createPageSubtitle: 'Enter your name, pick a design and a Hindi wish — ready in seconds.',
+    yourNameLabel: 'Your Name',
+    yourNamePlaceholder: 'e.g. Ramesh Sharma, Priya, Arvind',
+    receiverNameLabel: 'Receiver Name (Optional)',
+    receiverNamePlaceholder: 'e.g. Verma Family, Mom & Dad, Amit ji',
+    chooseStyleLabel: 'Choose Style',
+    messageLabel: 'Greeting Message',
+    shuffleWishBtn: 'Pick another wish',
+    customMessageHint: 'You can edit the Hindi message below if you like.',
+    generateBtn: 'Generate Card',
+    nameRequiredError: 'Please enter your name first.',
+    nameInvalidError: 'Please enter a polite, valid name.',
+    livePreviewLabel: 'Live Card Preview',
+    sharePageTitle: 'Your Greeting Card is Ready!',
+    sharePageSubtitle: 'Share it on WhatsApp with family & friends or download the HD image.',
+    shareAgainBtn: 'Share Again',
+    previewCardBtn: 'Preview full card',
+    editCardBtn: 'Edit name or message',
+    adLabel: 'Advertisement',
+    dismissBanner: 'Hide banner',
+    whatsappMessage: (sender: string, url: string) =>
+      `🎉 *${sender}* ने आपको *नव वर्ष 2027 की हार्दिक शुभकामनाएँ* भेजी हैं! 🌸\n\nखोलने के लिए नीचे क्लिक करें 👇\n${url}`,
     navAbout: 'About',
     navPrivacy: 'Privacy',
     navTerms: 'Terms',
     navContact: 'Contact',
-    backHome: 'Back to card',
-    dismissBanner: 'Hide banner',
-  },
-  hi: {
-    dateStamp: '01 · 01 · 2027',
-    footerQuote: '“अच्छी दुआएँ बाँटने से और खूबसूरत हो जाती हैं।”',
-    countdownLabel: '2027 आने में',
-    newYearHere: 'नया साल मुबारक, 2027',
-    days: 'दि',
-    hours: 'घं',
-    mins: 'मि',
-    secs: 'से',
-    soundOn: 'ध्वनि चालू',
-    soundOff: 'ध्वनि बंद',
-    heroTitle: 'नया साल मुबारक',
-    heroYear: '2027',
-    heroSubtitleGeneric: 'किसी अपने ने आपके लिए नए साल का कार्ड भेजा है।',
-    heroSubtitlePersonalized: (name: string) => `${name} ने आपके लिए नए साल का कार्ड भेजा है।`,
-    tapToOpen: 'खोलने के लिए सील दबाएँ',
-    noAdsPromise: 'कोई लॉगिन नहीं · बस 10 सेकंड',
-    envelopeHint: 'आपकी चिट्ठी खुल रही है…',
-    cardEyebrow: '1 जनवरी, 2027',
-    cardHeading: 'नव वर्ष की हार्दिक शुभकामनाएँ',
-    letterParagraphs: [
-      'दुआ है कि नया साल आपके और आपके परिवार के लिए सुकून भरी सुबहें, दिल से निकलने वाली हँसी और अच्छी सेहत लेकर आए।',
-      'आने वाले दिनों में छोटी-छोटी खुशियाँ यूँ ही मिलती रहें — और उन्हें जी भरकर जीने का वक्त भी मिले।',
-      '2027 आपके लिए वाकई बहुत अच्छा रहे।',
-    ],
-    cardClosing: 'स्नेह सहित,',
-    cardFromLabel: 'भेजने वाला',
-    defaultSender: 'आपका अपना',
-    celebrateBtn: 'अपना कार्ड बनाएँ',
-    celebrationNote: 'आपके लिए एक खुशहाल और शांत 2027 की कामना।',
-    replayBtn: 'फिर से जश्न',
-    nowYourTurnTitle: 'अब आपकी बारी',
-    nowYourTurnSubtitle: 'नीचे अपना नाम लिखें और अपनों को यही कार्ड भेजें।',
-    createBtn: 'अपना नाम लिखें',
-    inputLabel: 'आपका नाम',
-    inputPlaceholder: 'अपना नाम लिखें (हिंदी या English)',
-    signaturePreviewLabel: 'कार्ड पर ऐसा दिखेगा',
-    generateBtn: 'मेरा कार्ड लिंक बनाएँ',
-    nameRequiredError: 'कृपया पहले अपना नाम लिखें।',
-    nameInvalidError: 'कृपया एक सही और शालीन नाम लिखें।',
-    linkPreviewLabel: 'आपका लिंक',
-    shareBannerNote: 'विज्ञापन',
-    shareThankYou: 'कार्ड तैयार है',
-    shareTitle: 'अब अपनों को भेजें',
-    shareSubtitle: 'WhatsApp पर परिवार और दोस्तों के साथ साझा करें।',
-    whatsappBtn: 'WhatsApp पर भेजें',
-    copyLinkBtn: 'लिंक कॉपी करें',
-    copiedBtn: 'कॉपी हो गया',
-    nativeShareBtn: 'अन्य ऐप्स',
-    shareAgainBtn: 'फिर से भेजें',
-    previewGreetingBtn: 'मेरा कार्ड देखें',
-    editNameBtn: 'नाम बदलें',
-    whatsappPreviewHint: 'WhatsApp पर ऐसा दिखेगा',
-    whatsappBubbleCaption: (sender: string) =>
-      `${sender} ने आपके लिए नए साल 2027 का कार्ड भेजा है। पढ़ने के लिए खोलें।`,
-    whatsappMessage: (sender: string, url: string) =>
-      `${sender} ने आपके लिए नव वर्ष 2027 का एक कार्ड भेजा है।\n\nखोलने के लिए यहाँ दबाएँ:\n${url}`,
-    navAbout: 'हमारे बारे में',
-    navPrivacy: 'गोपनीयता',
-    navTerms: 'नियम',
-    navContact: 'संपर्क',
-    backHome: 'कार्ड पर वापस',
-    dismissBanner: 'बैनर छुपाएँ',
+    backHome: 'Back to Home',
   },
 }

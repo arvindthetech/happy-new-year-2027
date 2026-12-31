@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react'
 
-interface Mote {
+interface Petal {
   x: number
   y: number
   r: number
@@ -8,25 +8,14 @@ interface Mote {
   vy: number
   alpha: number
   phase: number
-}
-
-interface Ember {
-  x: number
-  y: number
-  vx: number
-  vy: number
-  life: number
-  maxLife: number
   color: string
-  size: number
 }
 
-const CELEBRATION_GOLD = ['#F5EFE2', '#E3C485', '#D9B878', '#C99B4E']
+const PETAL_COLORS = ['#FF9800', '#FFD54F', '#C62828', '#F59E0B']
 
 /**
- * Calm candlelight background with drifting warm gold dust motes and fine paper grain.
- * Lightweight on battery/GPU for budget Android devices. Fires gentle gold sky sparks
- * only when celebration mode is active.
+ * Calm, joyful festive backdrop with soft marigold/gold petals drifting gently.
+ * Lightweight on battery for older Android devices.
  */
 export function NightSkyCanvas({ fireworksBoost = false }: { fireworksBoost?: boolean }) {
   const canvasRef = useRef<HTMLCanvasElement | null>(null)
@@ -43,12 +32,12 @@ export function NightSkyCanvas({ fireworksBoost = false }: { fireworksBoost?: bo
     if (!ctx) return
 
     const reducedMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false
-    const cores = navigator.hardwareConcurrency || 4
-    const isLowPower = cores <= 4 || window.innerWidth < 640
+    if (reducedMotion) return
 
+    const isSmall = window.innerWidth < 640
     let width = window.innerWidth
     let height = window.innerHeight
-    const dpr = Math.min(window.devicePixelRatio || 1, isLowPower ? 1.5 : 2)
+    const dpr = Math.min(window.devicePixelRatio || 1, 1.5)
 
     const resize = () => {
       width = window.innerWidth
@@ -62,110 +51,46 @@ export function NightSkyCanvas({ fireworksBoost = false }: { fireworksBoost?: bo
 
     resize()
 
-    const moteCount = reducedMotion ? 12 : isLowPower ? 22 : 34
-    const motes: Mote[] = Array.from({ length: moteCount }, () => ({
+    const count = isSmall ? 14 : 22
+    const petals: Petal[] = Array.from({ length: count }, (_, i) => ({
       x: Math.random() * width,
       y: Math.random() * height,
-      r: Math.random() * 1.6 + 0.55,
-      vx: (Math.random() - 0.5) * 0.16,
-      vy: -(Math.random() * 0.2 + 0.08),
-      alpha: Math.random() * 0.34 + 0.1,
+      r: 2.2 + Math.random() * 2.6,
+      vx: (Math.random() - 0.5) * 0.22,
+      vy: 0.25 + Math.random() * 0.35,
+      alpha: 0.16 + Math.random() * 0.18,
       phase: Math.random() * Math.PI * 2,
+      color: PETAL_COLORS[i % PETAL_COLORS.length],
     }))
 
-    const embers: Ember[] = []
-    let nextBurst = 400
     let rafId = 0
     let lastTime = performance.now()
     let paused = false
-
-    const spawnGoldBurst = () => {
-      const cx = width * (0.18 + Math.random() * 0.64)
-      const cy = height * (0.14 + Math.random() * 0.32)
-      const count = isLowPower ? 18 : 28
-      for (let i = 0; i < count; i++) {
-        const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.18
-        const speed = 1.1 + Math.random() * 2.4
-        embers.push({
-          x: cx,
-          y: cy,
-          vx: Math.cos(angle) * speed,
-          vy: Math.sin(angle) * speed,
-          life: 0,
-          maxLife: 48 + Math.random() * 30,
-          color: CELEBRATION_GOLD[i % CELEBRATION_GOLD.length],
-          size: 1.1 + Math.random() * 1.3,
-        })
-      }
-    }
-
-    if (reducedMotion) {
-      ctx.clearRect(0, 0, width, height)
-      for (const m of motes) {
-        ctx.beginPath()
-        ctx.arc(m.x, m.y, m.r, 0, Math.PI * 2)
-        ctx.fillStyle = `rgba(217, 184, 120, ${m.alpha})`
-        ctx.fill()
-      }
-      window.addEventListener('resize', resize)
-      return () => window.removeEventListener('resize', resize)
-    }
 
     const tick = (now: number) => {
       if (paused) return
       const dt = Math.min(now - lastTime, 48)
       lastTime = now
       const factor = dt / 16.667
+      const speedMult = boostRef.current ? 1.8 : 1
 
       ctx.clearRect(0, 0, width, height)
 
-      // Subtle rising warm dust motes
-      for (const m of motes) {
-        m.phase += 0.015 * factor
-        m.x += (m.vx + Math.sin(m.phase) * 0.08) * factor
-        m.y += m.vy * factor
-        if (m.y < -8) {
-          m.y = height + 8
-          m.x = Math.random() * width
+      for (const p of petals) {
+        p.phase += 0.018 * factor
+        p.x += (p.vx + Math.sin(p.phase) * 0.16) * factor
+        p.y += p.vy * speedMult * factor
+        if (p.y > height + 10) {
+          p.y = -10
+          p.x = Math.random() * width
         }
-        if (m.x < -8) m.x = width + 8
-        if (m.x > width + 8) m.x = -8
+        if (p.x < -10) p.x = width + 10
+        if (p.x > width + 10) p.x = -10
 
-        const twinkle = m.alpha * (0.7 + 0.3 * Math.sin(m.phase * 1.4))
+        ctx.globalAlpha = boostRef.current ? Math.min(0.55, p.alpha * 1.6) : p.alpha
         ctx.beginPath()
-        ctx.arc(m.x, m.y, m.r, 0, Math.PI * 2)
-        ctx.fillStyle = `rgba(227, 196, 133, ${twinkle})`
-        ctx.fill()
-      }
-
-      // Gentle celebration gold bursts only when triggered
-      if (boostRef.current) {
-        nextBurst -= dt
-        if (nextBurst <= 0 && embers.length < 120) {
-          spawnGoldBurst()
-          nextBurst = 650 + Math.random() * 550
-        }
-      }
-
-      for (let i = embers.length - 1; i >= 0; i--) {
-        const s = embers[i]
-        s.life += factor
-        s.x += s.vx * factor
-        s.y += s.vy * factor
-        s.vy += 0.025 * factor
-        s.vx *= 0.98
-        s.vy *= 0.98
-        const alpha = Math.max(0, 1 - s.life / s.maxLife)
-
-        if (s.life >= s.maxLife) {
-          embers.splice(i, 1)
-          continue
-        }
-
-        ctx.globalAlpha = alpha
-        ctx.beginPath()
-        ctx.arc(s.x, s.y, s.size, 0, Math.PI * 2)
-        ctx.fillStyle = s.color
+        ctx.ellipse(p.x, p.y, p.r * 1.3, p.r * 0.78, p.phase, 0, Math.PI * 2)
+        ctx.fillStyle = p.color
         ctx.fill()
       }
       ctx.globalAlpha = 1
@@ -197,8 +122,8 @@ export function NightSkyCanvas({ fireworksBoost = false }: { fireworksBoost?: bo
 
   return (
     <div className="fixed inset-0 pointer-events-none overflow-hidden z-0" aria-hidden="true">
-      <div className="paper-backdrop" />
-      <div className="paper-grain" />
+      <div className="festive-backdrop" />
+      <div className="festive-pattern" />
       <canvas ref={canvasRef} className="absolute inset-0 block w-full h-full" />
     </div>
   )

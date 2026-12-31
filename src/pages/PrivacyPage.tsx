@@ -3,51 +3,40 @@ import { useDocumentMeta } from '../hooks/useDocumentMeta'
 import { InfoPageShell } from './InfoPageShell'
 
 export function PrivacyPage() {
-  useDocumentMeta('Privacy Policy — New Year 2027 Card', 'Privacy Policy for this New Year 2027 greeting card.')
+  useDocumentMeta('गोपनीयता नीति — नव वर्ष 2027', 'नव वर्ष 2027 ग्रीटिंग कार्ड वेबसाइट की गोपनीयता नीति।')
 
   return (
-    <InfoPageShell title="Privacy Policy">
-      <p className="text-xs text-[#9C968B]">Last updated: December 28, 2026</p>
+    <InfoPageShell title="गोपनीयता नीति (Privacy Policy)">
+      <p className="text-sm text-[#6B4B4E]">अंतिम अद्यतन: 31 दिसंबर 2026</p>
       <p>
-        You can open and send Happy New Year 2027 cards without creating an account, logging in, or
-        entering an email address or phone number.
+        आप बिना किसी अकाउंट, लॉगिन, ईमेल या मोबाइल नंबर के नव वर्ष 2027 शुभकामना कार्ड बना और खोल
+        सकते हैं।
       </p>
-      <h2 className="pt-2 font-display text-xl font-semibold text-[#E3C485]">
-        1. Names inside share links
-      </h2>
+      <h2 className="pt-2 text-lg font-bold text-[#8E161A]">1. शेयर लिंक में नाम</h2>
       <p>
-        The name you type is placed directly inside the share URL query parameter (
-        <code className="whitespace-nowrap text-[#E3C485]">?from=...</code>). It is not saved to a
-        user account or sold to anyone.
+        आप जो नाम और संदेश लिखते हैं, वह केवल आपके बनाए गए लिंक (<code className="whitespace-nowrap rounded bg-[#FFF0D1] px-1.5 py-0.5 text-sm text-[#8E161A]">?from=...</code>)
+        में रहता है। इसे किसी अकाउंट में सेव नहीं किया जाता और न ही किसी को बेचा जाता है।
       </p>
-      <h2 className="pt-2 font-display text-xl font-semibold text-[#E3C485]">
-        2. Saved language preference
-      </h2>
+      <h2 className="pt-2 text-lg font-bold text-[#8E161A]">2. भाषा पसंद</h2>
       <p>
-        Only your chosen reading language (<code className="text-[#E3C485]">EN</code> or{' '}
-        <code className="text-[#E3C485]">हिंदी</code>) is stored in your browser so the card stays
-        comfortable to read.
+        आपकी चुनी हुई भाषा (हिंदी या English) केवल आपके ब्राउज़र में सहेजी जाती है ताकि वेबसाइट आपकी
+        पसंदीदा भाषा में खुले।
       </p>
-      <h2 className="pt-2 font-display text-xl font-semibold text-[#E3C485]">
-        3. Analytics &amp; Advertising
-      </h2>
+      <h2 className="pt-2 text-lg font-bold text-[#8E161A]">3. विज्ञापन और विश्लेषण</h2>
       <p>
-        To keep this site free, we may use privacy-friendly aggregated analytics (such as
-        Cloudflare Web Analytics or Google Analytics with IP anonymization) and family-friendly
-        display or native advertisements served by Adsterra. Adsterra and its partners may receive
-        IP address, browser/device information, and use cookies or similar technologies according to
-        their own privacy policies.
+        इस सेवा को मुफ्त रखने के लिए हम गोपनीयता के अनुकूल एनालिटिक्स और <strong>Adsterra</strong>{' '}
+        के माध्यम से दिखाए जाने वाले डिस्प्ले/नेटिव विज्ञापनों का उपयोग करते हैं। विज्ञापन पार्टनर
+        अपनी गोपनीयता नीति के अनुसार IP पता, ब्राउज़र जानकारी और कुकीज़ का उपयोग कर सकते हैं।
       </p>
-      <h2 className="pt-2 font-display text-xl font-semibold text-[#E3C485]">4. Contact</h2>
+      <h2 className="pt-2 text-lg font-bold text-[#8E161A]">4. संपर्क</h2>
       <p>
-        Questions about privacy? Write to{' '}
+        गोपनीयता से जुड़े किसी भी प्रश्न के लिए लिखें:{' '}
         <a
           href={`mailto:${SITE_CONFIG.contactEmail}`}
-          className="text-[#E3C485] underline underline-offset-4 hover:text-[#F5EFE2]"
+          className="font-semibold text-[#C62828] underline underline-offset-4"
         >
           {SITE_CONFIG.contactEmail}
         </a>
-        .
       </p>
     </InfoPageShell>
   )

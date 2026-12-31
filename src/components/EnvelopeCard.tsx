@@ -1,72 +1,59 @@
 import { motion } from 'framer-motion'
-import { Heart } from 'lucide-react'
 
 interface EnvelopeCardProps {
   isOpen?: boolean
   interactive?: boolean
   onOpen?: () => void
   hintText?: string
-  addressLine?: string
+  senderLine?: string
   buttonAriaLabel?: string
 }
 
 /**
- * Tactile woven midnight-linen envelope sealed with an embossed crimson wax seal.
- * Used both as the interactive hero centerpiece on `/` and during the unsealing
- * transition on `/open`.
+ * Joyful deep red & marigold-gold Indian envelope sealed with a golden emblem.
  */
 export function EnvelopeCard({
   isOpen = false,
   interactive = false,
   onOpen,
   hintText,
-  addressLine,
-  buttonAriaLabel = 'Tap the wax seal to open',
+  senderLine,
+  buttonAriaLabel = 'खोलने के लिए यहाँ दबाएँ',
 }: EnvelopeCardProps) {
   const envelopeVisual = (
-    <div className="envelope-stage relative w-[min(90vw,356px)] h-[232px] select-none">
-      {/* Grounded contact shadow */}
+    <div className="envelope-stage relative w-[min(90vw,340px)] h-[222px] select-none">
       <div
-        className="pointer-events-none absolute -bottom-3 left-6 right-6 h-8 rounded-[50%] bg-black/55 blur-xl"
+        className="pointer-events-none absolute -bottom-3 left-6 right-6 h-7 rounded-[50%] bg-[#6D131B]/28 blur-lg"
         aria-hidden="true"
       />
 
-      {/* Envelope Back Body */}
+      {/* Envelope Body */}
       <div
-        className="linen-weave relative w-full h-full overflow-hidden rounded-lg border border-[#D9B878]/32 shadow-[0_24px_55px_rgba(0,0,0,0.62)]"
+        className="relative w-full h-full overflow-hidden rounded-2xl border-2 border-[#FFD54F] shadow-[0_18px_42px_rgba(109,19,27,0.28)]"
         style={{
-          backgroundColor: '#182130',
-          backgroundImage:
-            'linear-gradient(162deg, #1d2738 0%, #141c29 62%, #101622 100%)',
+          background: 'linear-gradient(160deg, #C62828 0%, #8E161A 100%)',
         }}
       >
-        {/* Inner cream letter peeking out as the flap lifts */}
+        {/* Inner ivory greeting card rising out */}
         <motion.div
-          className="linen-weave absolute left-5 right-5 top-5 h-[182px] rounded-md border border-[#D9B878]/55 flex flex-col items-center justify-center gap-1.5 text-center shadow-lg"
-          style={{
-            background: 'linear-gradient(165deg, #f7f1e3 0%, #ece0c7 100%)',
-          }}
-          initial={{ y: 24, opacity: 0.94 }}
+          className="absolute left-5 right-5 top-5 h-[176px] rounded-xl border-2 border-[#FFD54F] flex flex-col items-center justify-center gap-1.5 text-center shadow-lg bg-[#FFFDF7]"
+          initial={{ y: 20, opacity: 0.96 }}
           animate={
             isOpen
-              ? { y: -76, opacity: 1, scale: 1.02 }
-              : { y: 24, opacity: 0.94, scale: 1 }
+              ? { y: -74, opacity: 1, scale: 1.03 }
+              : { y: 20, opacity: 0.96, scale: 1 }
           }
-          transition={{ duration: 0.85, delay: isOpen ? 0.34 : 0, ease: [0.22, 1, 0.36, 1] }}
+          transition={{ duration: 0.8, delay: isOpen ? 0.3 : 0, ease: [0.22, 1, 0.36, 1] }}
         >
-          <span className="text-[10px] font-medium uppercase tracking-[0.22em] text-[#7a6440]">
-            01 · 01 · 2027
-          </span>
-          <p className="font-display text-2xl font-semibold text-[#1f1c17]">
-            Happy New Year
-          </p>
+          <span className="text-xl" aria-hidden="true">🪔</span>
+          <p className="text-base font-bold text-[#9E1B1B]">शुभ नव वर्ष 2027</p>
         </motion.div>
 
         {/* Left fold */}
         <div
           className="pointer-events-none absolute inset-0"
           style={{
-            background: 'linear-gradient(135deg, #1e293b 0%, #151e2c 100%)',
+            background: 'linear-gradient(135deg, #B71C1C 0%, #8E161A 100%)',
             clipPath: 'polygon(0 0, 52% 54%, 0 100%)',
           }}
         />
@@ -74,7 +61,7 @@ export function EnvelopeCard({
         <div
           className="pointer-events-none absolute inset-0"
           style={{
-            background: 'linear-gradient(225deg, #212d40 0%, #141c29 100%)',
+            background: 'linear-gradient(225deg, #C62828 0%, #7B1317 100%)',
             clipPath: 'polygon(100% 0, 48% 54%, 100% 100%)',
           }}
         />
@@ -82,93 +69,73 @@ export function EnvelopeCard({
         <div
           className="pointer-events-none absolute inset-0"
           style={{
-            background: 'linear-gradient(0deg, #151d2b 0%, #1c2637 100%)',
+            background: 'linear-gradient(0deg, #8E161A 0%, #B71C1C 100%)',
             clipPath: 'polygon(0 100%, 50% 47%, 100% 100%)',
           }}
         />
 
-        {/* Delicate brass hairline fold seams */}
-        <svg
-          viewBox="0 0 356 232"
-          className="pointer-events-none absolute inset-0 w-full h-full opacity-40"
-          aria-hidden="true"
-        >
-          <line x1="0" y1="232" x2="178" y2="109" stroke="#D9B878" strokeWidth="0.9" />
-          <line x1="356" y1="232" x2="178" y2="109" stroke="#D9B878" strokeWidth="0.9" />
-          <line x1="0" y1="0" x2="178" y2="118" stroke="#D9B878" strokeWidth="0.6" opacity="0.45" />
-          <line x1="356" y1="0" x2="178" y2="118" stroke="#D9B878" strokeWidth="0.6" opacity="0.45" />
+        {/* Gold fold lines */}
+        <svg viewBox="0 0 340 222" className="pointer-events-none absolute inset-0 w-full h-full opacity-55" aria-hidden="true">
+          <line x1="0" y1="222" x2="170" y2="104" stroke="#FFD54F" strokeWidth="1.4" />
+          <line x1="340" y1="222" x2="170" y2="104" stroke="#FFD54F" strokeWidth="1.4" />
         </svg>
 
-        {/* Quiet address line on bottom of envelope */}
-        {addressLine && !isOpen && (
-          <p className="pointer-events-none absolute inset-x-4 bottom-4 z-[5] text-center font-handwritten text-xl text-[#F5EFE2]/82 truncate">
-            {addressLine}
+        {senderLine && !isOpen && (
+          <p className="pointer-events-none absolute inset-x-4 bottom-3.5 z-[5] text-center text-sm font-semibold text-[#FFF8E1] truncate">
+            {senderLine}
           </p>
         )}
       </div>
 
-      {/* Animated Top Flap */}
+      {/* Top Flap */}
       <motion.div
-        className="envelope-flap pointer-events-none absolute left-0 right-0 top-0 h-[126px] z-10"
+        className="envelope-flap pointer-events-none absolute left-0 right-0 top-0 h-[122px] z-10"
         initial={{ rotateX: 0 }}
         animate={{ rotateX: isOpen ? -172 : 0 }}
-        transition={{ duration: 0.72, ease: [0.32, 0.72, 0, 1] }}
+        transition={{ duration: 0.68, ease: [0.32, 0.72, 0, 1] }}
       >
         <div
-          className="linen-weave relative w-full h-full rounded-t-lg shadow-[0_6px_18px_rgba(0,0,0,0.45)]"
+          className="relative w-full h-full rounded-t-2xl"
           style={{
-            background: 'linear-gradient(180deg, #222e42 0%, #172030 100%)',
+            background: 'linear-gradient(180deg, #D32F2F 0%, #9E1B1B 100%)',
             clipPath: 'polygon(0 0, 100% 0, 50% 96%)',
-            borderTop: '1px solid rgba(217, 184, 120, 0.42)',
+            borderTop: '2px solid #FFD54F',
           }}
         />
-        {!isOpen && (
-          <div
-            className="pointer-events-none absolute right-3.5 top-3 rounded-[2px] border border-dashed border-[#D9B878]/50 px-2 py-0.5 text-[9px] font-medium tracking-[0.18em] text-[#D9B878]/80"
-            aria-hidden="true"
-          >
-            2027
-          </div>
-        )}
       </motion.div>
 
-      {/* Embossed Crimson Wax Seal */}
+      {/* Golden Saffron Festive Seal */}
       <motion.div
-        className={`absolute left-1/2 top-[110px] -translate-x-1/2 -translate-y-1/2 z-20 flex h-[62px] w-[62px] items-center justify-center rounded-full border border-[#c66863]/55 ${
-          interactive && !isOpen ? 'wax-seal-pulse' : ''
+        className={`absolute left-1/2 top-[106px] -translate-x-1/2 -translate-y-1/2 z-20 flex h-16 w-16 items-center justify-center rounded-full border-2 border-[#FFF8E1] ${
+          interactive && !isOpen ? 'festive-seal-pulse' : ''
         }`}
         style={{
-          background:
-            'radial-gradient(circle at 34% 28%, #b33b41 0%, #8d292f 56%, #5a151a 100%)',
-          boxShadow:
-            '0 10px 24px rgba(0,0,0,0.52), inset 0 2px 5px rgba(255,215,205,0.22), inset 0 -3px 6px rgba(40,8,10,0.6)',
+          background: 'radial-gradient(circle at 35% 30%, #FFF3A8 0%, #FFD54F 48%, #FF9800 100%)',
         }}
         animate={
           isOpen
-            ? { scale: [1, 1.14, 0.35], opacity: [1, 1, 0], y: -18 }
+            ? { scale: [1, 1.15, 0.3], opacity: [1, 1, 0], y: -16 }
             : { scale: 1, opacity: 1, y: 0 }
         }
-        transition={{ duration: 0.45 }}
+        transition={{ duration: 0.42 }}
         aria-hidden="true"
       >
-        <div className="flex h-[46px] w-[46px] items-center justify-center rounded-full border border-[#F5EFE2]/22">
-          <Heart className="h-5 w-5 fill-[#E8CE96]/90 text-[#E8CE96]/90" />
-        </div>
+        <span className="text-2xl leading-none" role="img" aria-label="शुभ">🪔</span>
       </motion.div>
     </div>
   )
 
   return (
-    <div className="flex flex-col items-center justify-center gap-5 px-3">
+    <div className="flex flex-col items-center justify-center gap-4 px-3">
       {interactive && onOpen ? (
         <motion.button
           id="tap-heart-btn"
           type="button"
           onClick={onOpen}
-          whileHover={{ y: -3, scale: 1.015 }}
-          whileTap={{ scale: 0.985 }}
+          whileHover={{ y: -3, scale: 1.02 }}
+          whileTap={{ scale: 0.97 }}
           aria-label={buttonAriaLabel}
-          className="cursor-pointer rounded-lg bg-transparent p-0 border-0 focus-visible:outline-offset-8"
+          className="cursor-pointer rounded-2xl bg-transparent p-0 border-0 focus-visible:outline-offset-8"
         >
           {envelopeVisual}
         </motion.button>
@@ -177,14 +144,7 @@ export function EnvelopeCard({
       )}
 
       {hintText && (
-        <motion.p
-          className="text-sm font-medium tracking-wide text-[#D9B878]"
-          initial={{ opacity: 0, y: 6 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.4 }}
-        >
-          {hintText}
-        </motion.p>
+        <p className="text-base font-semibold text-[#8E161A]">{hintText}</p>
       )}
     </div>
   )

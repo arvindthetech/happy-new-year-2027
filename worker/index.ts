@@ -194,11 +194,11 @@ export default {
     const ogImage = `${origin}/og-preview.jpg`
 
     const title = sender
-      ? `${sender} sent you a New Year 2027 surprise!`
-      : 'Someone special sent you a New Year 2027 surprise'
+      ? `${sender} ने आपको नव वर्ष 2027 की हार्दिक शुभकामनाएँ भेजी हैं`
+      : 'नव वर्ष 2027 की हार्दिक शुभकामनाएँ — आपके लिए एक खास कार्ड'
     const description = sender
-      ? `Tap the golden heart to open your glowing Happy New Year 2027 envelope from ${sender} ✨`
-      : 'Tap to open your glowing envelope for Happy New Year 2027 ✨ No login, instant WhatsApp greeting.'
+      ? `खोलकर देखें ${sender} का भेजा हुआ नव वर्ष शुभकामना कार्ड और अपना कार्ड बनाकर WhatsApp पर भेजें।`
+      : 'अपने नाम के साथ सुंदर हिंदी नव वर्ष ग्रीटिंग कार्ड बनाएँ और परिवार व दोस्तों को WhatsApp पर भेजें।'
 
     const safeTitle = escapeHtml(title)
     const safeDesc = escapeHtml(description)

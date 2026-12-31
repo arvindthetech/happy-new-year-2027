@@ -4,24 +4,24 @@ import { useDocumentMeta } from '../hooks/useDocumentMeta'
 import { InfoPageShell } from './InfoPageShell'
 
 export function ContactPage() {
-  useDocumentMeta('Contact — New Year 2027 Card', 'Get in touch regarding this New Year 2027 greeting card.')
+  useDocumentMeta('संपर्क करें — नव वर्ष 2027', 'नव वर्ष 2027 शुभकामना कार्ड वेबसाइट से संपर्क करें।')
 
   return (
-    <InfoPageShell title="Contact" showBottomAd adPlacement="contact_bottom">
+    <InfoPageShell title="संपर्क करें" showBottomAd adPlacement="contact_bottom">
       <p>
-        Spotted a display issue on your phone or want to share feedback? Feel free to send a note
-        anytime.
+        यदि आपके फ़ोन पर कोई समस्या आ रही हो या आप अपना सुझाव देना चाहते हों, तो कृपया हमें ईमेल
+        करें।
       </p>
 
-      <div className="mt-4 flex items-center gap-3.5 rounded-md border border-[#D9B878]/28 bg-[#0d131c]/70 p-4">
-        <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-md border border-[#D9B878]/35 text-[#E3C485]">
-          <Mail className="h-4 w-4" aria-hidden="true" />
+      <div className="mt-4 flex items-center gap-3.5 rounded-xl border border-[#C62828]/25 bg-[#FFF8EE] p-4">
+        <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#C62828] text-white">
+          <Mail className="h-5 w-5" aria-hidden="true" />
         </div>
         <div className="min-w-0">
-          <p className="text-[11px] uppercase tracking-[0.16em] text-[#9C968B]">Email</p>
+          <p className="text-xs font-semibold text-[#6B4B4E]">ईमेल</p>
           <a
             href={`mailto:${SITE_CONFIG.contactEmail}`}
-            className="break-all text-base font-medium text-[#F5EFE2] hover:text-[#E3C485] hover:underline"
+            className="break-all text-base font-bold text-[#8E161A] hover:underline"
           >
             {SITE_CONFIG.contactEmail}
           </a>

@@ -85,24 +85,24 @@ export function StickyBannerAd({
 
   const wrapperClasses =
     variant === 'sticky'
-      ? `fixed bottom-0 inset-x-0 z-30 border-t border-white/10 bg-[#060b1d]/94 backdrop-blur-md px-2 pt-1.5 pb-[max(0.4rem,env(safe-area-inset-bottom))] transition-opacity duration-200 ${
+      ? `fixed bottom-0 inset-x-0 z-30 border-t border-[#C62828]/20 bg-[#FFFDF7]/96 backdrop-blur-md px-2 pt-1.5 pb-[max(0.4rem,env(safe-area-inset-bottom))] shadow-[0_-6px_20px_rgba(109,19,27,0.08)] transition-opacity duration-200 ${
           keyboardOpen ? 'opacity-0 pointer-events-none' : 'opacity-100'
         }`
-      : 'relative z-10 mx-auto mt-6 w-full max-w-md rounded-2xl border border-white/10 bg-[#060b1d]/72 p-3 text-center'
+      : 'relative z-10 mx-auto mt-6 w-full max-w-md rounded-2xl border border-[#C62828]/20 bg-white/90 p-3 text-center shadow-sm'
 
   return (
-    <aside aria-label={t.shareBannerNote} className={wrapperClasses}>
+    <aside aria-label={t.adLabel} className={wrapperClasses}>
       <div className="mx-auto flex max-w-lg flex-col items-center">
         <div className="mb-1 flex w-full items-center justify-between px-1">
-          <span className="text-[9px] font-semibold uppercase tracking-[0.14em] text-slate-500">
-            {t.shareBannerNote}
+          <span className="text-[10px] font-semibold tracking-wide text-[#8A6D70]">
+            {t.adLabel}
           </span>
           {variant === 'sticky' && (
             <button
               type="button"
               onClick={() => setDismissed(true)}
               aria-label={t.dismissBanner}
-              className="inline-flex h-5 w-5 items-center justify-center rounded-full text-slate-400 transition hover:bg-white/10 hover:text-white cursor-pointer"
+              className="inline-flex h-5 w-5 items-center justify-center rounded-full text-[#6B4B4E] transition hover:bg-[#FFF0D1] hover:text-[#6D131B] cursor-pointer"
             >
               <X className="h-3 w-3" aria-hidden="true" />
             </button>
@@ -111,7 +111,7 @@ export function StickyBannerAd({
 
         {hasLiveConfig ? (
           <iframe
-            title={t.shareBannerNote}
+            title={t.adLabel}
             src="/ad-banner.html"
             width={bannerWidth}
             height={bannerHeight}

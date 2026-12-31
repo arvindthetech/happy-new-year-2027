@@ -2,7 +2,7 @@ import { ArrowLeft } from 'lucide-react'
 import type { ReactNode } from 'react'
 import { Link } from 'react-router-dom'
 import { SiteFooter } from '../components/SiteFooter'
-import { BrassDivider, CornerOrnament } from '../components/StationeryFlourish'
+import { FestiveDivider } from '../components/StationeryFlourish'
 import { StickyBannerAd } from '../components/StickyBannerAd'
 import { TopBar } from '../components/TopBar'
 import { useLanguage } from '../hooks/useLanguage'
@@ -10,7 +10,6 @@ import { useLanguage } from '../hooks/useLanguage'
 interface InfoPageShellProps {
   title: string
   children: ReactNode
-  /** Inline non-sticky ad slot (enabled on /about & /contact only; off on legal/404) */
   showBottomAd?: boolean
   adPlacement?: string
 }
@@ -27,24 +26,19 @@ export function InfoPageShell({
     <div className="relative z-10 flex min-h-dvh flex-col">
       <TopBar />
 
-      <main className="mx-auto w-full max-w-2xl flex-1 px-5 py-6 sm:py-10">
+      <main className="mx-auto w-full max-w-2xl flex-1 px-4 py-6 sm:py-10">
         <Link
           to="/"
-          className="mb-5 inline-flex min-h-[36px] items-center gap-1.5 text-xs font-medium text-[#C9C1B2] transition hover:text-[#E3C485]"
+          className="mb-4 inline-flex min-h-[38px] items-center gap-1.5 text-sm font-semibold text-[#6D131B] transition hover:text-[#C62828]"
         >
-          <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
+          <ArrowLeft className="h-4 w-4" aria-hidden="true" />
           <span>{t.backHome}</span>
         </Link>
 
-        <article className="stationery-card linen-weave relative rounded-xl px-6 py-8 sm:px-10 sm:py-10">
-          <CornerOrnament position="tl" />
-          <CornerOrnament position="tr" />
-          <CornerOrnament position="bl" />
-          <CornerOrnament position="br" />
-
-          <h1 className="editorial-heading text-3xl font-semibold sm:text-4xl">{title}</h1>
-          <BrassDivider className="my-5 justify-start" />
-          <div className="space-y-4 text-[15px] leading-[1.7] text-[#DDD5C5] sm:text-base">
+        <article className="festive-card rounded-2xl px-6 py-7 sm:px-9 sm:py-9">
+          <h1 className="text-2xl font-bold text-[#8E161A] sm:text-3xl">{title}</h1>
+          <FestiveDivider className="my-4 justify-start" />
+          <div className="space-y-4 text-[16px] leading-[1.78] text-[#2D1517]">
             {children}
           </div>
         </article>

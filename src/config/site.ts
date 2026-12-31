@@ -33,16 +33,26 @@ function isValidHttpsUrl(value: string | undefined): string {
 }
 
 const envUrl = getEnv('VITE_SITE_URL')
+const siteUrl = envUrl && envUrl.startsWith('http')
+  ? envUrl.replace(/\/+$/, '')
+  : (typeof window !== 'undefined' ? window.location.origin : 'https://happy-new-year-2027.phy-arv.workers.dev')
+
+let displayDomain = 'happy-new-year-2027.phy-arv.workers.dev'
+try {
+  displayDomain = new URL(siteUrl).host
+} catch {
+  // keep default
+}
 
 export const SITE_CONFIG: SiteConfig = {
-  brandName: getEnv('VITE_SITE_NAME') || 'New Year 2027',
+  brandName: getEnv('VITE_SITE_NAME') || 'नव वर्ष 2027',
   year: 2027,
-  siteUrl: envUrl && envUrl.startsWith('http')
-    ? envUrl.replace(/\/+$/, '')
-    : (typeof window !== 'undefined' ? window.location.origin : 'https://happy-new-year-2027.phy-arv.workers.dev'),
+  siteUrl,
+  displayDomain,
   contactEmail: getEnv('VITE_CONTACT_EMAIL') || 'hello@wishglow.in',
   gaMeasurementId: getEnv('VITE_GA_MEASUREMENT_ID') || '',
-  maxNameLength: 30,
+  maxNameLength: 32,
+  maxMessageLength: 260,
   ads: {
     enabled: getEnv('VITE_ENABLE_ADS') === 'true',
     previewMode: getEnv('VITE_AD_PREVIEW_MODE') === 'true',

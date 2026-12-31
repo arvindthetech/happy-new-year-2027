@@ -1,40 +1,37 @@
 @import "tailwindcss";
 
 @theme {
-  --color-ink-bg: #0c1119;
-  --color-linen: #141b26;
-  --color-linen-deep: #101620;
-  --color-ivory: #f5efe2;
-  --color-ivory-muted: #c9c1b2;
-  --color-brass: #d9b878;
-  --color-brass-deep: #a9823f;
-  --color-wax: #8d292f;
-  --color-wax-dark: #5f181c;
+  --color-festive-red: #c62828;
+  --color-festive-red-dark: #9e1b1b;
+  --color-festive-maroon: #6d131b;
+  --color-festive-saffron: #ff9800;
+  --color-festive-saffron-dark: #d97706;
+  --color-festive-gold: #ffd54f;
+  --color-festive-gold-deep: #c9921a;
+  --color-festive-ivory: #fff8ee;
+  --color-festive-cream: #fffdf7;
+  --color-festive-ink: #2d1517;
+  --color-festive-muted: #6b4b4e;
   --color-whatsapp: #25d366;
 
-  --font-display: "Cormorant Garamond", "Noto Sans Devanagari", Georgia, serif;
-  --font-sans: "DM Sans", "Noto Sans Devanagari", system-ui, -apple-system, sans-serif;
-  --font-script: "Caveat", "Kalam", "Noto Sans Devanagari", cursive;
+  --font-display: "Noto Sans Devanagari", "Hind", "Poppins", sans-serif;
+  --font-sans: "Noto Sans Devanagari", "Hind", "Poppins", system-ui, -apple-system, sans-serif;
 }
 
 @layer base {
   html {
-    background-color: #0c1119;
-    color: #f5efe2;
+    background-color: #fff8ee;
+    color: #2d1517;
     font-family: var(--font-sans);
     scroll-behavior: smooth;
     -webkit-tap-highlight-color: transparent;
   }
 
-  html[lang="hi"] {
-    --font-script: "Kalam", "Noto Sans Devanagari", cursive;
-  }
-
   body {
     margin: 0;
     min-height: 100dvh;
-    background-color: #0c1119;
-    color: #f5efe2;
+    background-color: #fff8ee;
+    color: #2d1517;
     overflow-x: hidden;
     text-rendering: optimizeLegibility;
     -webkit-font-smoothing: antialiased;
@@ -46,110 +43,109 @@
   }
 
   :focus-visible {
-    outline: 2px solid #d9b878;
-    outline-offset: 3px;
+    outline: 3px solid #ff9800;
+    outline-offset: 2px;
   }
 }
 
-/* Warm candlelight backdrop (zero purple/blue neon blobs) */
-.paper-backdrop {
+/* Warm joyful Indian festival background */
+.festive-backdrop {
   position: fixed;
   inset: 0;
   pointer-events: none;
   z-index: 0;
   background:
-    radial-gradient(ellipse 70% 55% at 50% 0%, rgba(217, 184, 120, 0.085) 0%, transparent 62%),
-    radial-gradient(ellipse 55% 45% at 50% 100%, rgba(141, 41, 47, 0.08) 0%, transparent 65%),
-    linear-gradient(180deg, #0e141e 0%, #0b1018 55%, #090d14 100%);
+    radial-gradient(ellipse 85% 42% at 50% 0%, rgba(255, 213, 79, 0.28) 0%, transparent 65%),
+    radial-gradient(ellipse 75% 40% at 50% 100%, rgba(255, 152, 0, 0.14) 0%, transparent 65%),
+    linear-gradient(180deg, #fff4df 0%, #fffaf2 52%, #fff3e0 100%);
 }
 
-/* Subtle tactile cotton-paper grain overlay */
-.paper-grain {
+/* Subtle traditional marigold dot pattern */
+.festive-pattern {
   position: fixed;
   inset: 0;
   pointer-events: none;
   z-index: 0;
-  opacity: 0.045;
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 220 220' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
-  background-repeat: repeat;
-  background-size: 220px 220px;
+  opacity: 0.28;
+  background-image: radial-gradient(rgba(198, 40, 40, 0.12) 1.25px, transparent 1.25px);
+  background-size: 26px 26px;
+}
+
+/* Decorative top festive stripe */
+.toran-stripe {
+  height: 5px;
+  width: 100%;
+  background: linear-gradient(90deg, #6d131b 0%, #c62828 24%, #ff9800 50%, #ffd54f 72%, #c62828 100%);
 }
 
 /*
- * Tactile matte linen card surface.
- * Replaces previous frosted glass class name so untouched ad wrapper (NativeAdSlot.tsx)
- * automatically matches the new handcrafted stationery aesthetic.
+ * Warm festive white card container.
+ * Reuses .glass-panel so untouched NativeAdSlot.tsx blends naturally with the bright theme.
  */
 .glass-panel {
-  background: linear-gradient(170deg, #171f2c 0%, #111822 100%);
-  border: 1px solid rgba(217, 184, 120, 0.24);
-  box-shadow:
-    0 24px 54px rgba(0, 0, 0, 0.52),
-    0 1px 0 rgba(255, 248, 232, 0.05) inset;
+  background: #ffffff;
+  color: #2d1517;
+  border: 1px solid rgba(198, 40, 40, 0.22);
+  box-shadow: 0 10px 28px rgba(109, 19, 27, 0.08);
 }
 
-/* Fine double-line stationery card frame */
-.stationery-card {
+/* Main festive greeting card surface */
+.festive-card {
   position: relative;
-  background:
-    radial-gradient(ellipse 90% 45% at 50% 0%, rgba(217, 184, 120, 0.08) 0%, transparent 70%),
-    linear-gradient(172deg, #18202e 0%, #111722 100%);
-  border: 1px solid rgba(217, 184, 120, 0.34);
+  background: #fffdf7;
+  border: 2px solid #c62828;
   box-shadow:
-    0 28px 65px rgba(0, 0, 0, 0.62),
-    inset 0 0 0 1px rgba(245, 239, 226, 0.03);
+    0 18px 42px rgba(109, 19, 27, 0.12),
+    0 2px 6px rgba(109, 19, 27, 0.06);
 }
 
-.stationery-card::before {
-  content: "";
-  position: absolute;
-  inset: 9px;
-  border: 1px solid rgba(217, 184, 120, 0.2);
-  border-radius: inherit;
-  pointer-events: none;
+.festive-card-inner {
+  border: 1.5px solid rgba(212, 160, 23, 0.65);
 }
 
-/* Subtle hairline button/surface */
-.quiet-control {
-  background: rgba(20, 27, 38, 0.68);
-  border: 1px solid rgba(217, 184, 120, 0.22);
+/* Primary Deep Red-Maroon festive CTA button */
+.festive-btn {
+  background: linear-gradient(180deg, #d32f2f 0%, #b71c1c 100%);
+  color: #ffffff;
+  border: 1px solid rgba(255, 213, 79, 0.55);
+  box-shadow: 0 8px 20px rgba(198, 40, 40, 0.26);
 }
 
-.quiet-control:hover {
-  border-color: rgba(217, 184, 120, 0.48);
-  background: rgba(28, 37, 52, 0.85);
+.festive-btn:hover {
+  background: linear-gradient(180deg, #c62828 0%, #8e161a 100%);
 }
 
-/* Matte antique-brass primary button (no neon glow) */
-.brass-btn {
-  background: linear-gradient(180deg, #e3c485 0%, #cfa862 100%);
-  color: #161108;
-  border: 1px solid rgba(255, 244, 214, 0.45);
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
-}
-
-.brass-btn:hover {
-  filter: brightness(1.05);
-}
-
-.brass-btn:active {
+.festive-btn:active {
   transform: translateY(1px);
 }
 
-/* Solid warm serif ink (no gradient-text cliché) */
-.editorial-heading {
-  font-family: var(--font-display);
-  color: #f5efe2;
-  letter-spacing: 0.015em;
+/* Secondary saffron-cream outline button */
+.festive-btn-secondary {
+  background: #fff8e7;
+  color: #6d131b;
+  border: 1.5px solid rgba(198, 40, 40, 0.35);
 }
 
-.font-handwritten {
-  font-family: var(--font-script);
+.festive-btn-secondary:hover {
+  background: #ffefc8;
+  border-color: #c62828;
 }
 
-/* Envelope perspective & woven linen texture */
+/* Small top corner button */
+.festive-pill {
+  background: rgba(255, 255, 255, 0.9);
+  border: 1px solid rgba(198, 40, 40, 0.25);
+  color: #6d131b;
+}
+
+.festive-pill:hover {
+  border-color: #c62828;
+  background: #fffdf7;
+}
+
+/* Envelope perspective */
 .envelope-stage {
-  perspective: 1200px;
+  perspective: 1100px;
 }
 
 .envelope-flap {
@@ -157,48 +153,26 @@
   transform-style: preserve-3d;
 }
 
-.linen-weave {
-  background-image:
-    repeating-linear-gradient(
-      0deg,
-      rgba(255, 248, 232, 0.018) 0px,
-      rgba(255, 248, 232, 0.018) 1px,
-      transparent 1px,
-      transparent 3px
-    ),
-    repeating-linear-gradient(
-      90deg,
-      rgba(255, 248, 232, 0.014) 0px,
-      rgba(255, 248, 232, 0.014) 1px,
-      transparent 1px,
-      transparent 3px
-    );
-}
-
-/* Subtle crimson wax seal button pulse */
-@keyframes sealPulse {
+/* Gentle festive seal pulse */
+@keyframes sealGlow {
   0%, 100% {
     box-shadow:
-      0 10px 26px rgba(0, 0, 0, 0.52),
-      0 0 0 0 rgba(217, 184, 120, 0.32),
-      inset 0 2px 5px rgba(255, 220, 210, 0.25),
-      inset 0 -3px 6px rgba(45, 10, 12, 0.55);
+      0 8px 22px rgba(109, 19, 27, 0.38),
+      0 0 0 0 rgba(255, 152, 0, 0.42);
   }
   50% {
     box-shadow:
-      0 12px 30px rgba(0, 0, 0, 0.55),
-      0 0 0 10px rgba(217, 184, 120, 0),
-      inset 0 2px 5px rgba(255, 220, 210, 0.28),
-      inset 0 -3px 6px rgba(45, 10, 12, 0.55);
+      0 10px 26px rgba(109, 19, 27, 0.42),
+      0 0 0 10px rgba(255, 152, 0, 0);
   }
 }
 
-.wax-seal-pulse {
-  animation: sealPulse 2.8s ease-in-out infinite;
+.festive-seal-pulse {
+  animation: sealGlow 2.4s ease-in-out infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .wax-seal-pulse {
+  .festive-seal-pulse {
     animation: none !important;
   }
 }

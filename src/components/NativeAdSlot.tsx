@@ -50,20 +50,20 @@ export function NativeAdSlot() {
 
   return (
     <aside
-      aria-label={t.shareBannerNote}
+      aria-label={t.adLabel}
       className="glass-panel w-full max-w-md rounded-2xl p-3.5 sm:p-4 text-center"
     >
-      <p className="mb-2 text-[10px] font-semibold uppercase tracking-[0.16em] text-slate-400">
-        {t.shareBannerNote}
+      <p className="mb-2 text-[11px] font-semibold tracking-wide text-[#8A6D70]">
+        {t.adLabel}
       </p>
 
       {hasLiveConfig ? (
         <div
           ref={hostRef}
-          className="min-h-[100px] w-full overflow-x-hidden rounded-xl bg-white/[0.03] text-left text-slate-100"
+          className="min-h-[100px] w-full overflow-x-hidden rounded-xl bg-[#FFFDF7] text-left text-[#2D1517]"
         />
       ) : (
-        <div className="flex min-h-[120px] items-center justify-center rounded-xl border border-dashed border-[#F5C76B]/35 bg-white/[0.02] px-4 text-xs text-slate-400">
+        <div className="flex min-h-[120px] items-center justify-center rounded-xl border border-dashed border-[#C62828]/35 bg-[#FFF8EE] px-4 text-xs text-[#6B4B4E]">
           Native Ad Slot preview — set VITE_ADSTERRA_NATIVE_* to activate
         </div>
       )}

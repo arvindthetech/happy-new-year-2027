@@ -1,11 +1,11 @@
 {
-  "name": "New Year 2027 Card",
-  "short_name": "2027 Card",
-  "description": "Open a personal Happy New Year 2027 card and send your own on WhatsApp.",
+  "name": "नव वर्ष 2027 की हार्दिक शुभकामनाएँ",
+  "short_name": "नव वर्ष 2027",
+  "description": "अपना नाम और सुंदर संदेश जोड़कर शानदार हिंदी नव वर्ष शुभकामना कार्ड बनाएँ और WhatsApp पर भेजें।",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#0c1119",
-  "theme_color": "#0c1119",
+  "background_color": "#fff8ee",
+  "theme_color": "#c62828",
   "orientation": "portrait",
   "icons": [
     {
