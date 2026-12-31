@@ -7,12 +7,12 @@ import { GreetingCard } from '../components/GreetingCard'
 import { SiteFooter } from '../components/SiteFooter'
 import { StickyBannerAd } from '../components/StickyBannerAd'
 import { TopBar } from '../components/TopBar'
-import { CARD_STYLES, DEFAULT_CARD_STYLE } from '../config/cardStyles'
+import { DEFAULT_CARD_STYLE } from '../config/cardStyles'
 import { SITE_CONFIG } from '../config/site'
 import { DEFAULT_WISH_ID, getWishById, getWishesByCategory, WISH_CATEGORIES } from '../data/wishes'
 import { useDocumentMeta } from '../hooks/useDocumentMeta'
 import { useLanguage } from '../hooks/useLanguage'
-import type { CardStyleId, WishCategory } from '../types/app'
+import type { WishCategory } from '../types/app'
 import { trackEvent } from '../utils/analytics'
 import { festiveAudio } from '../utils/audio'
 import { isFriendlySenderName, sanitizeSenderName } from '../utils/name'
@@ -24,7 +24,6 @@ export function CreatePage() {
 
   const [yourName, setYourName] = useState('')
   const [receiverName, setReceiverName] = useState('')
-  const [style, setStyle] = useState<CardStyleId>(DEFAULT_CARD_STYLE)
   const [category, setCategory] = useState<WishCategory>('traditional')
   const [wishId, setWishId] = useState<string>(DEFAULT_WISH_ID)
   const [messageText, setMessageText] = useState<string>(() => getWishById(DEFAULT_WISH_ID).text)
@@ -32,7 +31,7 @@ export function CreatePage() {
 
   useDocumentMeta(
     'नाम के साथ नया साल ग्रीटिंग कार्ड बनाएँ | नव वर्ष 2027',
-    'अपना नाम, जिनके लिए शुभकामना, डिज़ाइन और हिंदी शुभकामना संदेश चुनकर नव वर्ष 2027 कार्ड बनाएँ।',
+    'अपना नाम, जिनके लिए शुभकामना और हिंदी शुभकामना संदेश चुनकर नव वर्ष 2027 कार्ड बनाएँ।',
   )
 
   const handleCategoryChange = (nextCat: WishCategory) => {
@@ -72,13 +71,13 @@ export function CreatePage() {
 
     setError('')
     festiveAudio.playSparkle()
-    trackEvent('name_submitted', { style, category })
+    trackEvent('name_submitted', { style: DEFAULT_CARD_STYLE, category })
 
     navigate(
       buildRouteWithPayload('/share', {
         from: cleanedFrom,
         to: cleanedTo && isFriendlySenderName(cleanedTo) ? cleanedTo : undefined,
-        style,
+        style: DEFAULT_CARD_STYLE,
         msgId: wishId,
         customMsg: cleanedMsg && isFriendlySenderName(cleanedMsg) ? cleanedMsg : undefined,
       }),
@@ -88,7 +87,7 @@ export function CreatePage() {
   const previewPayload = {
     from: sanitizeSenderName(yourName) || t.defaultSender,
     to: sanitizeSenderName(receiverName) || undefined,
-    style,
+    style: DEFAULT_CARD_STYLE,
     msgId: wishId,
     customMsg: messageText.trim() || undefined,
   }
@@ -165,38 +164,7 @@ export function CreatePage() {
             />
           </div>
 
-          {/* 3. Choose Style */}
-          <div>
-            <p className="mb-2 text-base font-bold text-[#6D131B]">{t.chooseStyleLabel}</p>
-            <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-4">
-              {CARD_STYLES.map((preset) => {
-                const selected = preset.id === style
-                return (
-                  <button
-                    key={preset.id}
-                    type="button"
-                    onClick={() => setStyle(preset.id)}
-                    aria-pressed={selected}
-                    className={`flex flex-col items-center gap-1.5 rounded-xl border-2 p-2.5 text-center transition cursor-pointer ${
-                      selected
-                        ? 'border-[#C62828] bg-[#FFF4D6] shadow-sm'
-                        : 'border-[#E5D2B5] bg-white hover:border-[#FF9800]'
-                    }`}
-                  >
-                    <span
-                      className={`h-8 w-full rounded-lg bg-gradient-to-r ${preset.swatchClass} border border-black/10`}
-                      aria-hidden="true"
-                    />
-                    <span className="text-xs font-bold leading-snug text-[#2D1517]">
-                      {preset.label[lang]}
-                    </span>
-                  </button>
-                )
-              })}
-            </div>
-          </div>
-
-          {/* 4. Greeting Message Picker */}
+          {/* 3. Greeting Message Picker */}
           <div>
             <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
               <label htmlFor="wish-message-input" className="text-base font-bold text-[#6D131B]">
