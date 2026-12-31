@@ -1,6 +1,6 @@
 import confetti from 'canvas-confetti'
 import { motion } from 'framer-motion'
-import { Check, Copy, Download, ExternalLink, MessageCircle, PencilLine } from 'lucide-react'
+import { Check, CheckCircle2, Copy, Download, ExternalLink, MessageCircle, PencilLine } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import { Link, Navigate, useSearchParams } from 'react-router-dom'
 import { GreetingCard } from '../components/GreetingCard'
@@ -87,8 +87,8 @@ export function SharePage() {
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
         >
-          <p className="text-3xl" aria-hidden="true">🎉</p>
-          <h1 className="mt-1 text-2xl font-bold text-[#8E161A] sm:text-3xl">
+          <CheckCircle2 className="mx-auto h-10 w-10 text-emerald-700" aria-hidden="true" />
+          <h1 className="mt-2 text-2xl font-bold text-[#8E161A] sm:text-3xl">
             {t.sharePageTitle}
           </h1>
           <p className="mt-1.5 text-[15px] font-medium text-[#6B4B4E]">

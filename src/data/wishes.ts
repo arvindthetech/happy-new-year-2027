@@ -85,7 +85,7 @@ export const HINDI_WISH_TEMPLATES: WishTemplate[] = [
   {
     id: 'short-4',
     category: 'short',
-    text: 'नई शुरुआत, नई उम्मीदें और ढेर सारी खुशियाँ — आपको नया साल बहुत-बहुत मुबारक हो।',
+    text: 'नई शुरुआत और ढेर सारी खुशियों के साथ आपको नया साल बहुत-बहुत मुबारक हो।',
   },
   {
     id: 'short-5',

@@ -1,6 +1,6 @@
 import confetti from 'canvas-confetti'
 import { AnimatePresence, motion } from 'framer-motion'
-import { Download, MessageCircle, RotateCcw } from 'lucide-react'
+import { Download, MessageCircle, PenLine, RotateCcw } from 'lucide-react'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { useNavigate, useSearchParams } from 'react-router-dom'
 import { EnvelopeCard } from '../components/EnvelopeCard'
@@ -186,9 +186,9 @@ export function OpenPage({
                     trackEvent('continue_to_create_click')
                     navigate('/create')
                   }}
-                  className="festive-btn inline-flex min-h-[56px] w-full items-center justify-center gap-2 rounded-full px-6 py-3.5 text-lg font-bold transition cursor-pointer"
+                  className="festive-btn inline-flex min-h-[56px] w-full items-center justify-center gap-2.5 rounded-full px-6 py-3.5 text-lg font-bold transition cursor-pointer"
                 >
-                  <span aria-hidden="true">✨</span>
+                  <PenLine className="h-5 w-5" aria-hidden="true" />
                   <span>{t.createOwnBtn}</span>
                 </button>
 

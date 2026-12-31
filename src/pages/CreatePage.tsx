@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion'
-import { Shuffle } from 'lucide-react'
+import { Send, Shuffle } from 'lucide-react'
 import { useState } from 'react'
 import type { FormEvent } from 'react'
 import { useNavigate } from 'react-router-dom'
@@ -214,9 +214,9 @@ export function CreatePage() {
           <button
             id="generate-greeting-btn"
             type="submit"
-            className="festive-btn inline-flex min-h-[58px] w-full items-center justify-center gap-2 rounded-full px-6 py-4 text-lg font-bold tracking-wide transition cursor-pointer"
+            className="festive-btn inline-flex min-h-[58px] w-full items-center justify-center gap-2.5 rounded-full px-6 py-4 text-lg font-bold tracking-wide transition cursor-pointer"
           >
-            <span aria-hidden="true">✨</span>
+            <Send className="h-5 w-5" aria-hidden="true" />
             <span>{t.generateBtn}</span>
           </button>
         </form>

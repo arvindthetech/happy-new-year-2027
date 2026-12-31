@@ -1,4 +1,5 @@
 import { motion } from 'framer-motion'
+import { DiyaMotif } from './StationeryFlourish'
 
 interface EnvelopeCardProps {
   isOpen?: boolean
@@ -45,7 +46,7 @@ export function EnvelopeCard({
           }
           transition={{ duration: 0.8, delay: isOpen ? 0.3 : 0, ease: [0.22, 1, 0.36, 1] }}
         >
-          <span className="text-xl" aria-hidden="true">🪔</span>
+          <DiyaMotif className="h-8 w-10" />
           <p className="text-base font-bold text-[#9E1B1B]">शुभ नव वर्ष 2027</p>
         </motion.div>
 
@@ -120,7 +121,7 @@ export function EnvelopeCard({
         transition={{ duration: 0.42 }}
         aria-hidden="true"
       >
-        <span className="text-2xl leading-none" role="img" aria-label="शुभ">🪔</span>
+        <DiyaMotif className="h-8 w-9" color="#8E161A" />
       </motion.div>
     </div>
   )

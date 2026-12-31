@@ -1,9 +1,10 @@
 import { motion } from 'framer-motion'
+import { MailOpen, PenLine } from 'lucide-react'
 import { useEffect } from 'react'
 import { Link, useNavigate, useSearchParams } from 'react-router-dom'
 import { EnvelopeCard } from '../components/EnvelopeCard'
 import { SiteFooter } from '../components/SiteFooter'
-import { FestiveDivider } from '../components/StationeryFlourish'
+import { DiyaMotif, FestiveDivider } from '../components/StationeryFlourish'
 import { TopBar } from '../components/TopBar'
 import { useDocumentMeta } from '../hooks/useDocumentMeta'
 import { useLanguage } from '../hooks/useLanguage'
@@ -42,15 +43,13 @@ export function LandingPage() {
       <main className="mx-auto flex w-full max-w-2xl flex-1 flex-col items-center justify-center px-5 py-6 text-center sm:py-10">
         {hasSender ? (
           <>
-            <motion.p
-              className="text-4xl"
-              initial={{ scale: 0.7, opacity: 0 }}
+            <motion.div
+              initial={{ scale: 0.78, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
               transition={{ duration: 0.4 }}
-              aria-hidden="true"
             >
-              🎊
-            </motion.p>
+              <DiyaMotif className="h-10 w-12" />
+            </motion.div>
 
             <motion.h1
               className="mt-3 text-[clamp(1.85rem,6.5vw,2.85rem)] font-bold leading-[1.3] text-[#8E161A]"
@@ -90,22 +89,21 @@ export function LandingPage() {
             <button
               type="button"
               onClick={handleOpen}
-              className="festive-btn mt-6 inline-flex min-h-[52px] items-center justify-center rounded-full px-8 py-3 text-base font-bold transition cursor-pointer"
+              className="festive-btn mt-6 inline-flex min-h-[52px] items-center justify-center gap-2 rounded-full px-8 py-3 text-base font-bold transition cursor-pointer"
             >
-              ✨ {t.tapToOpen}
+              <MailOpen className="h-5 w-5" aria-hidden="true" />
+              <span>{t.tapToOpen}</span>
             </button>
           </>
         ) : (
           <>
-            <motion.p
-              className="text-5xl sm:text-6xl"
-              initial={{ scale: 0.75, opacity: 0 }}
+            <motion.div
+              initial={{ scale: 0.8, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
               transition={{ duration: 0.45 }}
-              aria-hidden="true"
             >
-              🎊
-            </motion.p>
+              <DiyaMotif className="h-12 w-14" />
+            </motion.div>
 
             <motion.h1
               className="mt-4 text-[clamp(2rem,7vw,3.1rem)] font-bold leading-[1.3] text-[#8E161A]"
@@ -137,9 +135,9 @@ export function LandingPage() {
                 id="hero-create-btn"
                 to="/create"
                 onClick={() => trackEvent('hero_create_click')}
-                className="festive-btn inline-flex min-h-[58px] w-full items-center justify-center gap-2 rounded-full px-8 py-4 text-lg font-bold tracking-wide transition"
+                className="festive-btn inline-flex min-h-[58px] w-full items-center justify-center gap-2.5 rounded-full px-8 py-4 text-lg font-bold tracking-wide transition"
               >
-                <span aria-hidden="true">✨</span>
+                <PenLine className="h-5 w-5" aria-hidden="true" />
                 <span>{t.heroPrimaryBtn}</span>
               </Link>
 

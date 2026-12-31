@@ -1,3 +1,4 @@
+import { ArrowDown } from 'lucide-react'
 import { getCardStyle } from '../config/cardStyles'
 import { SITE_CONFIG } from '../config/site'
 import { useLanguage } from '../hooks/useLanguage'
@@ -95,8 +96,12 @@ export function GreetingCard({ payload, compact = false }: GreetingCardProps) {
           className="mt-5 rounded-lg px-3 py-2 text-center"
           style={{ backgroundColor: `${style.frameColor}22` }}
         >
-          <p className="text-[11px] font-medium" style={{ color: style.metaColor }}>
-            ✨ {t.watermarkLine} 👇
+          <p
+            className="inline-flex items-center justify-center gap-1 text-[11px] font-medium"
+            style={{ color: style.metaColor }}
+          >
+            <span>{t.watermarkLine}</span>
+            <ArrowDown className="h-3 w-3" aria-hidden="true" />
           </p>
           <p
             className="mt-0.5 text-xs font-bold break-all"

@@ -197,7 +197,7 @@ export async function generateGreetingCardBlob(payload: CardPayload): Promise<Bl
   // Subtle viral watermark footer
   ctx.fillStyle = style.metaColor
   ctx.font = '500 22px "Noto Sans Devanagari", "Hind", sans-serif'
-  ctx.fillText('यह शुभकामना कार्ड यहाँ बनाइए', W / 2, H - 148)
+  ctx.fillText('अपना कार्ड भी बनाएँ', W / 2, H - 148)
 
   ctx.fillStyle = style.headingColor
   ctx.font = '600 24px "Poppins", "Hind", sans-serif'

@@ -3,6 +3,7 @@ import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useLanguage } from '../hooks/useLanguage'
 import { festiveAudio } from '../utils/audio'
+import { DiyaMotif } from './StationeryFlourish'
 
 export function TopBar({ showBadge = true }: { showBadge?: boolean }) {
   const { t, toggleLang } = useLanguage()
@@ -19,10 +20,10 @@ export function TopBar({ showBadge = true }: { showBadge?: boolean }) {
         {showBadge ? (
           <Link
             to="/"
-            className="inline-flex items-center gap-1.5 text-sm font-bold tracking-wide text-[#8E161A] transition hover:text-[#C62828] sm:text-base"
+            className="inline-flex items-center gap-2 text-sm font-bold tracking-wide text-[#8E161A] transition hover:text-[#C62828] sm:text-base"
             aria-label={t.siteBadge}
           >
-            <span aria-hidden="true">🪔</span>
+            <DiyaMotif className="h-5 w-6 shrink-0" />
             <span>{t.siteBadge}</span>
           </Link>
         ) : (
